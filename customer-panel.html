@@ -154,13 +154,22 @@
     
     const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
 
-    // Data Dummy Kustomer (Bapak Hadi)
+    // Data Dummy Kustomer (Bapak Hadi) - SUDAH DITAMBAH UKURAN BADAN
     const customer = { 
         name: 'Bapak Hadi', 
         phone: '0812-3456-7890', 
         email: 'hadi@gmail.com',
         address: 'Jl. Merdeka No. 10, Jakarta Pusat',
-        total_orders: 5
+        total_orders: 5,
+        // Data Ukuran Badan
+        measurements: {
+            chest: 100,
+            waist: 85,
+            hips: 105,
+            shoulder: 45,
+            sleeve: 60,
+            length: 75
+        }
     };
 
     // Data Dummy Pesanan Kustomer
@@ -433,6 +442,8 @@
     };
 
     const getProfileContent = () => {
+        const measurements = customer.measurements; 
+
         return `
             <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
                 <i class="fas fa-user-circle text-accent-gold mr-3"></i> Profil Akun Anda
@@ -462,7 +473,37 @@
                         </div>
                     </div>
                 </div>
-
+                
+                <div class="border-t border-gray-100 pt-6 space-y-4">
+                    <h4 class="font-bold text-primary-dark mb-3 flex items-center"><i class="fas fa-ruler-combined mr-2 text-accent-gold"></i> Ukuran Badan Tersimpan (cm)</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">Dada</p>
+                            <p class="font-semibold text-primary-dark">${measurements.chest} cm</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">Pinggang</p>
+                            <p class="font-semibold text-primary-dark">${measurements.waist} cm</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">Pinggul</p>
+                            <p class="font-semibold text-primary-dark">${measurements.hips} cm</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">Bahu</p>
+                            <p class="font-semibold text-primary-dark">${measurements.shoulder} cm</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">P. Lengan</p>
+                            <p class="font-semibold text-primary-dark">${measurements.sleeve} cm</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl text-center">
+                            <p class="text-xs text-secondary-text font-medium">P. Baju/Celana</p>
+                            <p class="font-semibold text-primary-dark">${measurements.length} cm</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-secondary-text mt-2 italic text-center">*Ukuran ini digunakan sebagai referensi untuk semua pesanan Anda.</p>
+                </div>
                 <div class="border-t border-gray-100 pt-6">
                     <button class="w-full text-sm text-white bg-blue-500 hover:bg-blue-600 font-bold py-3 rounded-xl transition">
                         <i class="fas fa-edit mr-2"></i> Edit Profil
