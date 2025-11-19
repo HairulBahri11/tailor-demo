@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Tailor CRM - Clean & Responsive</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Variabel Warna Kustom */
+        :root {
+            --primary-dark: #1a1a1a; 
+            --primary-light: #ffffff;
+            --accent-gold: #c2a16d; 
+            --secondary-text: #6c757d;
+            --light-grey-bg: #f5f5f5; /* Background kontras */
+            --border-color: rgba(0, 0, 0, 0.08); 
+        }
+        
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--primary-dark);
+            background-color: var(--light-grey-bg);
+        }
+
+        /* Sidebar Styling (Light Theme) */
+        #sidebar-wrapper {
+            width: 15rem;
+            margin-left: -15rem; 
+            transition: margin .3s ease-in-out;
+            background-color: var(--primary-light) !important;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            height: 100vh;
+            z-index: 1030;
+        }
+
+        #sidebar-wrapper .sidebar-heading {
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.25rem;
+        }
+
+        .list-group-item {
+            border: none;
+            color: var(--primary-dark);
+            padding: 0.8rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.15s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+
+        .list-group-item:hover,
+        .list-group-item.active {
+            background-color: var(--light-grey-bg) !important;
+            color: var(--accent-gold);
+            border-left: 4px solid var(--accent-gold);
+        }
+        
+        /* Content Wrapper Styling */
+        #page-content-wrapper {
+            padding-left: 0;
+            transition: padding-left .3s ease-in-out;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        /* State Toggled (Mobile) */
+        #wrapper.toggled #sidebar-wrapper {
+            margin-left: 0;
+        }
+
+        /* Overlay untuk Mobile saat Sidebar Terbuka */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1029;
+            display: none;
+        }
+        #wrapper.toggled .overlay {
+            display: block;
+        }
+
+        /* -------------------------------------- */
+        /* MEDIA QUERY UNTUK LAYAR BESAR (DESKTOP) */
+        /* -------------------------------------- */
+        @media (min-width: 992px) {
+            #sidebar-wrapper {
+                margin-left: 0; 
+            }
+            #page-content-wrapper {
+                padding-left: 15rem; 
+                min-width: 0; 
+                width: 100%;
+            }
+            /* Menghilangkan fungsi toggle di desktop (sidebar selalu terbuka) */
+            #wrapper.toggled #sidebar-wrapper {
+                margin-left: 0;
+            }
+            #sidebarToggle {
+                display: none;
+            }
+        }
+        
+        /* Custom UI Elements */
+        .accent-gold-text {
+            color: var(--accent-gold) !important;
+        }
+        .accent-gold-bg {
+            background-color: var(--accent-gold) !important;
+            border-color: var(--accent-gold) !important;
+            color: var(--primary-dark) !important;
+            font-weight: 600;
+        }
+        .accent-gold-bg:hover {
+            background-color: #a6895d !important;
+            border-color: #a6895d !important;
+        }
+        .stat-card {
+            border-left: 4px solid var(--accent-gold);
+        }
+        .card-header-clean {
+            background-color: var(--primary-light) !important;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        /* Timeline Styling (Tetap Clean) */
+        .timeline-status {
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-item {
+            position: relative;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+        .timeline-status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background-color: var(--border-color);
+        }
+        .timeline-item i {
+            position: absolute;
+            left: -10px;
+            font-size: 1.1rem;
+            background-color: var(--light-grey-bg); 
+            padding: 0 5px 0 0;
+        }
+        .timeline-item.done i {
+            color: #28a745;
+        }
+        .timeline-item.active i {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<div class="d-flex" id="wrapper">
+    <div class="border-right" id="sidebar-wrapper">
+        <div class="sidebar-heading fw-bold py-4 px-3">
+            <i class="fas fa-cut me-2 accent-gold-text"></i> TAILOR CRM
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#dashboard" class="list-group-item list-group-item-action" data-target="dashboard">
+                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+            </a>
+            <a href="#orders" class="list-group-item list-group-item-action" data-target="orders">
+                <i class="fas fa-receipt me-2"></i> Pipeline Pesanan
+            </a>
+            <a href="#detail-order" class="list-group-item list-group-item-action" data-target="detail-order">
+                <i class="fas fa-clipboard-list me-2"></i> Detail Pesanan
+            </a>
+            <a href="#customers" class="list-group-item list-group-item-action" data-target="customers">
+                <i class="fas fa-users me-2"></i> Data Pelanggan
+            </a>
+            <a href="#inventory" class="list-group-item list-group-item-action" data-target="inventory">
+                <i class="fas fa-warehouse me-2"></i> Manajemen Stok
+            </a>
+        </div>
+    </div>
+    <div id="page-content-wrapper">
+        
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm border-bottom">
+            <div class="container-fluid">
+                <button class="btn accent-gold-bg text-dark btn-sm me-3 d-lg-none" id="sidebarToggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="navbar-brand mb-0 h1 d-lg-none">Panel Admin</span>
+                
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item me-3">
+                            <a class="nav-link" href="#"><i class="fas fa-bell accent-gold-text"></i><span class="badge bg-danger rounded-pill ms-1">4</span></a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-user-circle me-1"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container-fluid p-4 p-lg-5">
+            
+            <div id="content-dashboard" class="content-section">
+                <h1 class="mt-2 mb-4 fw-light">Dashboard <span class="fw-bold">Ringkasan</span></h1>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stat-card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-uppercase small mb-1 text-muted">Pesanan Aktif</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="h3 mb-0 fw-bold">12</div>
+                                    <i class="fas fa-receipt fa-2x accent-gold-text" style="opacity: 0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stat-card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-uppercase small mb-1 text-muted">Antrean Potong</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="h3 mb-0 fw-bold">3</div>
+                                    <i class="fas fa-cut fa-2x accent-gold-text" style="opacity: 0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stat-card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-uppercase small mb-1 text-muted">Total Pelanggan</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="h3 mb-0 fw-bold">258</div>
+                                    <i class="fas fa-users fa-2x accent-gold-text" style="opacity: 0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stat-card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-uppercase small mb-1 text-muted">Janji Hari Ini</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="h3 mb-0 fw-bold">5</div>
+                                    <i class="fas fa-calendar-alt fa-2x accent-gold-text" style="opacity: 0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="mt-4 mb-3 fw-normal">Jadwal <span class="fw-bold">Hari Ini</span></h2>
+                <div class="card mb-5 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-hover align-middle">
+                                <thead class="border-bottom">
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Nama Klien</th>
+                                        <th>Tujuan</th>
+                                        <th class="d-none d-sm-table-cell">Pesanan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-bottom-light">
+                                        <td><span class="fw-bold">09:00</span></td>
+                                        <td>Bpk. Arya Wiguna</td>
+                                        <td><span class="badge bg-secondary">Konsultasi</span></td>
+                                        <td class="d-none d-sm-table-cell">Seragam PDH</td>
+                                        <td><button class="btn btn-sm btn-outline-secondary">Lihat</button></td>
+                                    </tr>
+                                    <tr class="border-bottom-light">
+                                        <td><span class="fw-bold">10:30</span></td>
+                                        <td>Ibu Rani Kusumah</td>
+                                        <td><span class="badge bg-warning text-dark">Fitting 1</span></td>
+                                        <td class="d-none d-sm-table-cell">Jas Wedding</td>
+                                        <td><button class="btn btn-sm btn-outline-secondary">Siapkan</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-orders" class="content-section" style="display:none;">
+                <h1 class="mt-2 mb-4 fw-light">Pipeline <span class="fw-bold">Produksi</span></h1>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100 border-danger border-3 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-danger mb-3"><i class="fas fa-scissors"></i> Pattern & Cutting</span>
+                                <h5 class="fw-bold">#1024 - Bpk. Setiawan</h5>
+                                <p class="text-muted small">Jas Formal (Wedding) | Deadline: 25 Nov 2025</p>
+                                <div class="progress mb-3" style="height: 6px;">
+                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 30%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <a href="#detail-order" class="btn btn-sm btn-outline-secondary" onclick="showContent('detail-order')">Detail</a>
+                                    <button class="btn btn-sm accent-gold-bg">Pindah ke Jahit <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+
+            <div id="content-detail-order" class="content-section" style="display:none;">
+    <h1 class="mt-2 mb-4 fw-light">Detail Pesanan <span class="fw-bold">#1024</span></h1>
+    
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#" onclick="showContent('orders')" class="text-secondary">Pipeline</a></li>
+            <li class="breadcrumb-item active text-accent-gold fw-bold">Jas Wedding - #1024</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-5 order-lg-1">
+            
+            <div class="card mb-4 border-0 shadow-lg">
+                <div class="card-header card-header-clean fw-bold bg-light-grey-bg border-bottom">
+                    <i class="fas fa-info-circle me-1 accent-gold-text"></i> INFORMASI INTI
+                </div>
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Jas Formal - Bpk. Setiawan (CL003)</h5>
+                    <div class="row g-2 small">
+                        <div class="col-6">
+                            <span class="text-muted d-block">Kategori</span>
+                            <strong class="text-primary-dark">Jas Formal / Wedding</strong>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted d-block">Deadline</span>
+                            <span class="badge bg-danger p-2 fs-6">25 NOV 2025</span>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <span class="text-muted d-block">Catatan Khusus</span>
+                            <p class="mb-0 fst-italic text-sm">Kerah model Shawl, butuh saku dalam untuk dompet. Kancing 3.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header card-header-clean fw-bold">
+                    <i class="fas fa-money-bill-wave me-1 accent-gold-text"></i> FINANSIAL
+                </div>
+                <div class="card-body small">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span><strong class="text-muted">Total Biaya Jahit:</strong></span>
+                        <span class="fw-bold">Rp 4.500.000</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                        <span><strong class="text-muted">Deposit (50%):</strong></span>
+                        <span class="text-success fw-bold">Rp 2.250.000</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-0">
+                        <span><strong class="text-muted">SISA PEMBAYARAN:</strong></span>
+                        <span class="fw-bolder fs-5 text-danger">Rp 2.250.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header card-header-clean fw-bold">
+                    <i class="fas fa-archive me-1 accent-gold-text"></i> MATERIAL KAIN
+                </div>
+                <div class="card-body small">
+                    <p class="mb-1"><strong>ID Kain:</strong> <span class="badge bg-secondary">JAS-SW-1024-GLD</span></p>
+                    <p class="mb-0"><strong>Status Kain:</strong> <span class="text-success fw-bold">Sudah di-Cut</span></p>
+                    <p class="mb-0"><strong>Kebutuhan:</strong> 3.5 Meter</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="col-lg-7 order-lg-2">
+            <div class="card mb-4 border-0 shadow-lg">
+                <div class="card-header card-header-clean fw-bolder bg-light-grey-bg border-bottom">
+                    <i class="fas fa-tasks me-1 text-primary-dark"></i> ALUR PRODUKSI (PIPELINE)
+                </div>
+                <div class="card-body">
+                    
+                    <h4 class="fw-bold mb-3 text-primary-dark">Status Saat Ini: Pattern & Cutting <i class="fas fa-scissors ms-2 text-danger"></i></h4>
+                    
+                    <p class="small text-muted mb-1">Progres Estimasi: 30% Selesai</p>
+                    <div class="progress mb-4" style="height: 12px;">
+                        <div class="progress-bar bg-danger fw-bold" role="progressbar" style="width: 30%">30%</div>
+                    </div>
+
+                    <div class="timeline-status mb-4">
+                        <ul class="list-unstyled">
+                            <li class="timeline-item done text-success"><i class="fas fa-check-circle me-2"></i> Payment & Order Confirmed (05/11)</li>
+                            <li class="timeline-item active fw-bold text-primary-dark"><i class="fas fa-dot-circle me-2 accent-gold-text"></i> **Pattern & Cutting** (Antrean Potong)</li>
+                            <li class="timeline-item"><i class="far fa-circle me-2 text-secondary-text"></i> Sewing (Penjahitan)</li>
+                            <li class="timeline-item"><i class="far fa-circle me-2 text-secondary-text"></i> Ready for Fitting 1</li>
+                            <li class="timeline-item"><i class="far fa-circle me-2 text-secondary-text"></i> Finishing & QA</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4 pt-3 border-top border-border-color">
+                        <button class="btn btn-lg accent-gold-bg shadow-sm">
+                            <i class="fas fa-play-circle me-2"></i> **PINDAH KE SEWING**
+                        </button>
+                        <button class="btn btn-outline-success">
+                            <i class="fab fa-whatsapp me-2"></i> Kirim WA Update Progres
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div id="content-customers" class="content-section" style="display:none;">
+                <h1 class="mt-2 mb-4 fw-light">Data <span class="fw-bold">Pelanggan</span> (CRM)</h1>
+                <div class="card mb-5 border-0 shadow-sm">
+                    <div class="card-header card-header-clean d-flex justify-content-between align-items-center">
+                        Daftar Klien Premium
+                        <button class="btn btn-sm accent-gold-bg"><i class="fas fa-plus me-1"></i> Tambah Klien Baru</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-striped table-hover align-middle">
+                                <thead class="border-bottom">
+                                    <tr>
+                                        <th>ID Klien</th>
+                                        <th>Nama</th>
+                                        <th class="d-none d-sm-table-cell">No. WA</th>
+                                        <th class="d-none d-lg-table-cell">Instansi</th>
+                                        <th>Total Order</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CL001</td>
+                                        <td class="fw-bold">Bpk. Arya Wiguna</td>
+                                        <td class="d-none d-sm-table-cell">+62812xxxx8899</td>
+                                        <td class="d-none d-lg-table-cell">Kemenkeu</td>
+                                        <td>3</td>
+                                        <td><button class="btn btn-sm accent-gold-bg">Ukuran <i class="fas fa-ruler"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CL002</td>
+                                        <td class="fw-bold">Ibu Melina</td>
+                                        <td class="d-none d-sm-table-cell">+62856xxxx1234</td>
+                                        <td class="d-none d-lg-table-cell">-</td>
+                                        <td>1</td>
+                                        <td><button class="btn btn-sm accent-gold-bg">Ukuran <i class="fas fa-ruler"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-inventory" class="content-section" style="display:none;">
+                <h1 class="mt-2 mb-4 fw-light">Manajemen <span class="fw-bold">Stok Kain</span></h1>
+                <div class="card mb-5 border-0 shadow-sm">
+                    <div class="card-header card-header-clean">Daftar Stok Kain Premium</div>
+                    <div class="card-body">
+                        <table class="table table-borderless table-striped">
+                            <thead class="border-bottom">
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Nama Bahan</th>
+                                    <th>Kategori</th>
+                                    <th>Stok (Meter)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VX-101</td>
+                                    <td class="fw-bold">Wool Cashmere (Navy)</td>
+                                    <td>Jas Formal</td>
+                                    <td class="text-success fw-bold">25.5 m</td>
+                                </tr>
+                                <tr>
+                                    <td>BTK-SGL</td>
+                                    <td class="fw-bold">Batik Tulis Sutra</td>
+                                    <td>Batik</td>
+                                    <td class="text-danger fw-bold">1.2 m (LOW)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const wrapper = document.getElementById('wrapper');
+
+    // Fungsi Toggle Sidebar (Responsive)
+    window.toggleSidebar = function() {
+        wrapper.classList.toggle('toggled');
+    }
+
+    // Script Sederhana untuk Navigasi Konten
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fungsi untuk menampilkan konten berdasarkan ID
+        window.showContent = function(targetId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById('content-' + targetId).style.display = 'block';
+
+            // Update status 'active' di sidebar
+            document.querySelectorAll('#sidebar-wrapper a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`a[data-target="${targetId}"]`);
+            if(activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Tutup sidebar di Mobile setelah navigasi
+            if (window.innerWidth < 992) {
+                 wrapper.classList.remove('toggled');
+            }
+        }
+
+        // Event listener untuk klik sidebar
+        document.querySelectorAll('#sidebar-wrapper a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                if (targetId) {
+                    window.showContent(targetId);
+                }
+            });
+        });
+
+        // Tampilkan Dashboard saat pertama kali loading
+        showContent('dashboard');
+    });
+
+    // Inisialisasi status desktop (Sidebar terbuka default)
+    window.addEventListener('load', function() {
+        if (window.innerWidth >= 992) {
+            wrapper.classList.add('toggled'); // Atau biarkan tanpa class toggled jika ingin sidebar selalu terbuka di desktop
+        }
+    });
+
+</script>
+
+</body>
+</html>

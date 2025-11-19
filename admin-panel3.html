@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailor CRM - Full Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Variabel Warna Kustom */
+        :root {
+            --primary-dark: #1a1a1a;
+            --primary-light: #ffffff;
+            --accent-gold: #c2a16d; /* Emas */
+            --secondary-text: #6c757d;
+            --light-grey-bg: #f8f9fa;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --sidebar-width: 16rem; /* 256px */
+        }
+
+        /* Konfigurasi Tailwind Kustom */
+        .bg-primary-dark { background-color: var(--primary-dark); }
+        .text-primary-dark { color: var(--primary-dark); }
+        .text-accent-gold { color: var(--accent-gold); }
+        .border-accent-gold { border-color: var(--accent-gold); }
+        .bg-accent-gold { background-color: var(--accent-gold); }
+        .hover\:bg-accent-gold-dark:hover { background-color: #a3855a; }
+        .bg-light-grey-bg { background-color: var(--light-grey-bg); }
+        .text-secondary-text { color: var(--secondary-text); }
+        .border-color { border-color: var(--border-color); }
+        
+        /* Modern Scrollbar */
+        .overflow-y-scroll::-webkit-scrollbar { width: 4px; }
+        .overflow-y-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+        .overflow-y-scroll::-webkit-scrollbar-track { background: var(--light-grey-bg); }
+        
+        /* ================================================= */
+        /* SIDEBAR MINIMALIS LIGHT */
+        /* ================================================= */
+        #sidebar-wrapper { 
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            width: var(--sidebar-width);
+            z-index: 50;
+        }
+        
+        /* Desktop View: Sidebar selalu terlihat */
+        @media (min-width: 768px) {
+            #sidebar-wrapper { transform: translateX(0) !important; }
+        }
+        
+        /* Mobile View: Sidebar disembunyikan, muncul saat toggled */
+        @media (max-width: 767px) {
+            #sidebar-wrapper { 
+                position: fixed; 
+                transform: translateX(calc(0px - var(--sidebar-width)));
+                height: 100vh;
+            }
+            .sidebar-toggled #sidebar-wrapper { transform: translateX(0); }
+            .sidebar-toggled #overlay { display: block; }
+        }
+        
+        /* Nav Link Style Lebih MINIMALIS & LIGHT */
+        .nav-link {
+            padding: 10px 16px; /* Padding lebih tipis */
+            border-radius: 0.75rem; /* rounded-xl */
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem; /* text-sm */
+        }
+        /* Nav Link Hover pada Light Mode */
+        .nav-link:not(.active):hover {
+            background-color: #e5e7eb; /* Abu-abu sangat muda */
+            color: var(--primary-dark);
+        }
+        /* Sleek Input Focus Style */
+        .modern-input { border: 1px solid #e5e7eb; transition: all 0.2s; }
+        .modern-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(194, 161, 109, 0.3);
+        }
+        /* Custom Stepper/Timeline CSS */
+        .stepper-item {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stepper-item::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -50%;
+            right: 50%;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: 1;
+        }
+        .stepper-item:first-child::before { display: none; }
+        .stepper-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .stepper-item.active .stepper-circle {
+            background-color: var(--accent-gold);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(194, 161, 109, 0.5);
+        }
+        .stepper-item.completed .stepper-circle {
+            background-color: #10b981; /* green-500 */
+            color: white;
+        }
+        .stepper-item.completed::before { background-color: #10b981; }
+    </style>
+</head>
+<body>
+
+<div class="flex h-screen bg-light-grey-bg" id="wrapper">
+    
+    <div id="overlay" class="fixed inset-0 bg-black opacity-40 z-40 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <div id="sidebar-wrapper" class="bg-white flex flex-col shadow-2xl">
+        <div class="p-6 text-2xl font-black text-accent-gold border-b border-color tracking-wider">
+            <i class="fas fa-cut mr-2"></i> Tailor CMS
+        </div>
+        
+        <nav class="flex-1 p-4 overflow-y-scroll">
+            <a href="#" data-page="dashboard" class="nav-link block mt-2 text-gray-600 transition duration-200">
+                <i class="fas fa-tachometer-alt mr-3 w-5"></i> Dashboard
+            </a>
+            <a href="#" data-page="order-list" class="nav-link block mt-2 text-gray-600 transition duration-200">
+                <i class="fas fa-clipboard-list mr-3 w-5"></i> Kelola Pesanan
+            </a>
+            <a href="#" data-page="customer-data" class="nav-link block mt-2 text-gray-600 transition duration-200">
+                <i class="fas fa-users mr-3 w-5"></i> Data Pelanggan
+            </a>
+            <a href="#" data-page="inventory" class="nav-link block mt-2 text-gray-600 transition duration-200">
+                <i class="fas fa-warehouse mr-3 w-5"></i> Inventory Kain
+            </a>
+
+            <div class="border-t border-color mt-6 pt-4">
+                <a href="#" class="nav-link block text-gray-600 hover:text-red-600 transition duration-200">
+                    <i class="fas fa-sign-out-alt mr-3 w-5"></i> Logout
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <div id="page-content-wrapper" class="flex-1 flex flex-col overflow-x-hidden">
+        
+        <header id="main-header" class="flex items-center justify-between bg-white shadow-sm h-16 px-6 sticky top-0 z-20 border-b border-color">
+            </header>
+
+        <main id="main-content" class="p-4 md:p-8 flex-1 overflow-y-auto">
+            </main>
+    </div>
+</div>
+
+<script>
+    // ==========================================================
+    // JS UTILITIES & DATA DUMMY STRUCTURE
+    // ==========================================================
+    
+    // Fungsi utilitas untuk toggle sidebar pada mobile
+    const toggleSidebar = () => {
+        const wrapper = document.getElementById('wrapper');
+        wrapper.classList.toggle('sidebar-toggled'); 
+    };
+
+    const toggleButton = `<button id="sidebarToggle" onclick="toggleSidebar()" class="text-primary-dark md:hidden hover:text-gray-900 mr-4"><i class="fas fa-bars text-xl"></i></button>`;
+    
+    // Fungsi utilitas untuk format Rupiah
+    const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+
+    // Data Dummy Pesanan
+    const orderData = { 
+        id: '#1235', 
+        customer: { name: 'Bapak Hadi', phone: '0812-3456-7890', address: 'Jl. Merdeka No. 10' }, 
+        items: [
+            { name: 'Seragam PDH', qty: 3, unit: 'pcs', price: 700000, fabric: 'Drill Premium Navy', notes: 'Logo bordir di dada kiri' },
+            { name: 'Kemeja Formal', qty: 1, unit: 'pcs', price: 500000, fabric: 'Katun Jepang Putih', notes: 'Slim fit' },
+        ],
+        financial: { total: 2600000, dp: 1000000, remaining: 1600000, is_paid: false }, 
+        production: { status: 'Sewing', deadline: '2026-01-30', measurements: 'Standar M L XL', start_date: '2025-11-20' } 
+    };
+    
+    const orderListDummy = [
+        { id: '#1237', customer: 'Bapak Jaya', product: 'Jas Formal', deadline: '2025-12-25', status: 'Fitting', progress: 75, status_class: 'bg-indigo-100 text-indigo-800', total: 5500000, dp: 2000000 },
+        { id: '#1236', customer: 'Ibu Siti Zulaikha', product: 'Kebaya Formal', deadline: '2025-11-23', status: 'Sewing', progress: 50, status_class: 'bg-blue-100 text-blue-800', total: 3200000, dp: 1000000 },
+        { id: '#1235', customer: 'Bapak Hadi', product: 'Seragam PDH', deadline: '2025-12-01', status: 'Cutting', progress: 30, status_class: 'bg-yellow-100 text-yellow-800', total: 2100000, dp: 700000 },
+        { id: '#1233', customer: 'Nona Clara', product: 'Gaun Pesta', deadline: '2025-12-10', status: 'QC/Finishing', progress: 90, status_class: 'bg-purple-100 text-purple-800', total: 6800000, dp: 3000000 },
+        { id: '#1234', customer: 'PT. Makmur Sejati', product: 'Seragam Kantor', deadline: '2026-01-15', status: 'Finished', progress: 100, status_class: 'bg-green-100 text-green-800', total: 12500000, dp: 6000000 }
+    ];
+    // Data Dummy Pelanggan
+    const customerDataDummy = [
+        { id: 'CUST-001', name: 'Bapak Hadi', phone: '0812-3456-7890', email: 'hadi@gmail.com', address: 'Jl. Merdeka No. 10', total_orders: 5, last_order: '2025-12-01' },
+        { id: 'CUST-002', name: 'Ibu Siti Zulaikha', phone: '0813-9876-5432', email: 'siti@yahoo.com', address: 'Perum. Indah Blok B', total_orders: 3, last_order: '2025-11-23' },
+        { id: 'CUST-003', name: 'PT. Makmur Sejati', phone: '(021) 555-1234', email: 'admin@makmur.com', address: 'Komplek Ruko A-1', total_orders: 12, last_order: '2026-01-15' },
+    ];
+    // Data Dummy Inventory
+    const inventoryData = [
+        { code: 'KD-004', name: 'Drill Premium', color: 'Navy Blue', stock: 45.0, unit: 'meter', location: 'Rak A-01', critical: 10, price_per_meter: 85000 },
+        { code: 'KF-012', name: 'Wool Italian', color: 'Black', stock: 12.5, unit: 'meter', location: 'Rak B-03', critical: 5, price_per_meter: 180000 },
+    ];
+    const monthlyRevenue = [18000000, 25000000, 32000000, 45500000, 38000000, 51000000];
+    const avgRevenue = monthlyRevenue.reduce((a, b) => a + b, 0) / monthlyRevenue.length;
+
+
+    // ==========================================================
+    // TEMPLATE HEADER
+    // ==========================================================
+    
+    const dashboardHeader = `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">Dashboard Overview</h1><div class="flex items-center ml-auto"><span class="text-sm font-medium text-secondary-text mr-3 hidden sm:block">Admin Utama</span><div class="relative"><img class="h-10 w-10 rounded-full object-cover cursor-pointer border-2 border-accent-gold" src="https://ui-avatars.com/api/?name=AU&background=c2a16d&color=ffffff" alt="User"></div></div>`;
+    const orderListHeader = `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">Kelola Pesanan</h1><div class="flex items-center ml-auto"><input type="text" placeholder="Cari ID/Pelanggan..." class="modern-input p-2 rounded-xl text-sm w-32 md:w-48 bg-gray-50 border-color mr-3"><button class="flex items-center px-4 py-2 bg-green-500 text-white text-sm font-bold rounded-xl hover:bg-green-600 transition duration-150 shadow-md nav-link-custom" data-page="new-order"><i class="fas fa-plus mr-2"></i> Baru</button></div>`;
+    const orderDetailHeader = `${toggleButton}<h1 class="text-lg md:text-xl font-bold text-primary-dark truncate">Pesanan ${orderData.id} (${orderData.customer.name})</h1><div class="flex items-center ml-auto"><button class="flex items-center px-3 py-1.5 md:px-4 md:py-2 bg-accent-gold text-white text-xs md:text-sm font-bold rounded-xl hover:bg-accent-gold-dark mr-2 transition duration-150 shadow-md"><i class="fas fa-save mr-1 md:mr-2"></i> Update</button><a href="#" data-page="order-list" class="flex items-center px-3 py-1.5 md:px-4 md:py-2 bg-gray-500 text-white text-xs md:text-sm font-bold rounded-xl hover:bg-gray-600 transition duration-150 shadow-md nav-link-custom"><i class="fas fa-arrow-left mr-1 md:mr-2"></i> Kembali</a></div>`;
+    const newOrderHeader = `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">Buat Pesanan Baru</h1><div class="flex items-center ml-auto"><button class="flex items-center px-4 py-2 bg-accent-gold text-white text-sm font-bold rounded-xl hover:bg-accent-gold-dark mr-2 transition duration-150 shadow-md"><i class="fas fa-save mr-2"></i> Simpan Pesanan</button><a href="#" data-page="order-list" class="flex items-center px-4 py-2 bg-gray-500 text-white text-sm font-bold rounded-xl hover:bg-gray-600 transition duration-150 shadow-md nav-link-custom"> <i class="fas fa-times mr-2"></i> Batal</a></div>`;
+    const customerDataHeader = `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">Data Pelanggan</h1><div class="flex items-center ml-auto"><button class="flex items-center px-4 py-2 bg-green-500 text-white text-sm font-bold rounded-xl hover:bg-green-600 transition duration-150 shadow-md"><i class="fas fa-user-plus mr-2"></i> Baru</button><input type="text" placeholder="Cari Pelanggan..." class="modern-input p-2 rounded-xl text-sm w-32 md:w-48 bg-gray-50 border-color ml-3"><button class="text-primary-dark hover:text-accent-gold ml-2"><i class="fas fa-search text-lg"></i></button></div>`;
+    const inventoryHeader = `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">Inventory Kain</h1><div class="flex items-center ml-auto"><button class="flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-bold rounded-xl hover:bg-blue-600 transition duration-150 shadow-md"><i class="fas fa-plus mr-2"></i> Tambah Stok</button><input type="text" placeholder="Cari Kode atau Nama Kain..." class="modern-input p-2 rounded-xl text-sm w-32 md:w-48 bg-gray-50 border-color ml-3"><button class="text-primary-dark hover:text-accent-gold ml-2"><i class="fas fa-search text-lg"></i></button></div>`;
+
+
+    // ==========================================================
+    // JS UTILITY: PRODUCTION STEPPER
+    // ==========================================================
+    const productionSteps = [
+        { name: 'Start', icon: 'play', progress: 0 },
+        { name: 'Cutting', icon: 'cut', progress: 25 },
+        { name: 'Sewing', icon: 'mitten', progress: 50 },
+        { name: 'Fitting', icon: 'ruler-combined', progress: 75 },
+        { name: 'Finishing', icon: 'check-double', progress: 90 },
+        { name: 'Ready', icon: 'box-check', progress: 100 }
+    ];
+
+    const generateStepper = (currentStatus) => {
+        let currentProgress = productionSteps.find(step => currentStatus.includes(step.name))?.progress || 0;
+        
+        return `
+            <div class="flex justify-between items-start text-center mb-6 pt-4 relative">
+                ${productionSteps.map((step, index) => {
+                    const isCompleted = step.progress <= currentProgress && step.progress !== 0;
+                    const isActive = step.name === currentStatus || (index === 0 && currentProgress === 0);
+                    const circleClass = isCompleted ? 'completed' : (isActive ? 'active' : '');
+                    
+                    return `
+                        <div class="stepper-item ${circleClass}">
+                            <div class="stepper-circle ${circleClass} shadow-md transition-all duration-300">
+                                <i class="fas fa-fw fa-${step.icon}"></i>
+                            </div>
+                            <p class="text-xs mt-2 font-medium text-secondary-text whitespace-nowrap">${step.name}</p>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    };
+
+
+    // ==========================================================
+    // TEMPLATE KONTEN DETAIL PESANAN (BARU & MENARIK)
+    // ==========================================================
+    
+    const getOrderDetailContent = (data) => {
+        const remaining = data.financial.total - data.financial.dp;
+        const isLunas = remaining <= 0;
+        const paymentPill = isLunas ? 'bg-green-600' : 'bg-red-600';
+        const remainingTextClass = isLunas ? 'text-green-600' : 'text-red-600';
+
+        const productionStepper = generateStepper(data.production.status);
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-file-invoice text-accent-gold mr-3"></i> Pesanan ${data.id}
+                <span class="text-sm font-normal text-secondary-text ml-3">| Dipesan: ${data.production.start_date || 'N/A'}</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-blue-500 border border-color">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 flex items-center">
+                            <i class="fas fa-cogs mr-2 text-blue-500"></i> Status Produksi: <span class="ml-2 px-3 py-1 text-sm font-bold rounded-xl bg-blue-100 text-blue-700">${data.production.status}</span>
+                        </h3>
+                        ${productionStepper}
+                        
+                        <div class="mt-6 border-t pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-secondary-text mb-1">Update Status ke:</label>
+                                <select class="modern-input w-full p-2 rounded-xl text-sm bg-light-grey-bg">
+                                    <option>Cutting</option>
+                                    <option>Sewing</option>
+                                    <option>Fitting</option>
+                                    <option>Finishing</option>
+                                    <option>Ready</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-secondary-text mb-1">Aksi Cepat Produksi</label>
+                                <button class="mt-1 px-4 py-2 bg-blue-500 text-white text-sm font-bold rounded-xl hover:bg-blue-600 transition shadow-md w-full"><i class="fas fa-edit mr-2"></i> Update Status</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 border-b pb-2"><i class="fas fa-list-alt mr-2 text-accent-gold"></i> Daftar Item</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-100 text-sm">
+                                <thead class="bg-light-grey-bg">
+                                    <tr>
+                                        <th class="px-4 py-2 text-left text-xs font-bold text-secondary-text uppercase">Pakaian</th>
+                                        <th class="px-4 py-2 text-right text-xs font-bold text-secondary-text uppercase">Qty</th>
+                                        <th class="px-4 py-2 text-left text-xs font-bold text-secondary-text uppercase">Kain</th>
+                                        <th class="px-4 py-2 text-right text-xs font-bold text-secondary-text uppercase">Harga Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.items.map(item => `
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3 font-semibold text-primary-dark">${item.name} (${item.notes})</td>
+                                            <td class="px-4 py-3 text-right">${item.qty} ${item.unit}</td>
+                                            <td class="px-4 py-3 text-secondary-text">${item.fabric}</td>
+                                            <td class="px-4 py-3 text-right font-semibold">${formatRupiah(item.price * item.qty)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 border-b pb-2"><i class="fas fa-info-circle mr-2 text-accent-gold"></i> Informasi Tambahan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="font-bold text-primary-dark mb-1">Catatan Keseluruhan:</p>
+                                <p class="text-secondary-text italic bg-light-grey-bg p-3 rounded-lg">Tambahkan detail fitting pertama, dll. di sini.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-primary-dark mb-1">Detail Ukuran:</p>
+                                <p class="text-secondary-text bg-light-grey-bg p-3 rounded-lg">${data.production.measurements}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 ${isLunas ? 'border-green-600' : 'border-red-600'} border border-color">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 border-b pb-2"><i class="fas fa-money-bill-wave mr-2 text-accent-gold"></i> Rincian Keuangan</h3>
+                        <div class="space-y-2 text-sm">
+                            <p class="flex justify-between"><span>Total Biaya Pesanan:</span> <span class="font-bold">${formatRupiah(data.financial.total)}</span></p>
+                            <p class="flex justify-between"><span>Uang Muka (DP):</span> <span class="text-green-600 font-semibold">${formatRupiah(data.financial.dp)}</span></p>
+                            
+                            <div class="border-t-2 border-dashed pt-4 mt-4">
+                                <p class="text-sm font-bold flex justify-between"><span>Status Pembayaran:</span> <span class="px-3 py-1 text-xs font-bold rounded-full text-white ${paymentPill}">${isLunas ? 'LUNAS' : 'BELUM LUNAS'}</span></p>
+                            </div>
+
+                            <div class="pt-2 text-center bg-light-grey-bg p-3 rounded-xl">
+                                <span class="text-xs text-secondary-text block">Sisa Pembayaran yang Harus Dilunasi</span>
+                                <span class="font-extrabold text-3xl ${remainingTextClass}">${formatRupiah(Math.max(0, remaining))}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 border-b pb-2"><i class="fas fa-user-tie mr-2 text-accent-gold"></i> Kontak Pelanggan</h3>
+                        <p class="text-sm"><strong>Nama:</strong> ${data.customer.name}</p>
+                        <p class="text-sm"><strong>Telp:</strong> <a href="tel:${data.customer.phone}" class="text-blue-500 hover:underline">${data.customer.phone}</a></p>
+                        <p class="text-sm"><strong>Alamat:</strong> ${data.customer.address}</p>
+                        <button class="mt-4 w-full py-2 text-sm text-accent-gold border border-accent-gold rounded-xl hover:bg-yellow-50 transition font-bold"><i class="fas fa-id-badge mr-2"></i> Lihat Profil Lengkap</button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-color space-y-3">
+                        <h3 class="text-xl font-bold text-primary-dark border-b pb-2"><i class="fas fa-bolt mr-2 text-accent-gold"></i> Aksi Cepat</h3>
+                        <button class="w-full flex items-center justify-center px-4 py-2 bg-green-500 text-white text-sm font-bold rounded-xl hover:bg-green-600 transition shadow-md"><i class="fas fa-money-check-alt mr-2"></i> Terima Pembayaran</button>
+                        <button class="w-full flex items-center justify-center px-4 py-2 bg-purple-500 text-white text-sm font-bold rounded-xl hover:bg-purple-600 transition shadow-md"><i class="fas fa-print mr-2"></i> Cetak Nota</button>
+                        <button class="w-full flex items-center justify-center px-4 py-2 bg-yellow-500 text-white text-sm font-bold rounded-xl hover:bg-yellow-600 transition shadow-md"><i class="fas fa-bell mr-2"></i> Kirim Notifikasi WA</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    // --- Template Content lainnya (tetap sama) ---
+
+    const getOrderListContent = () => { /* ... Kelola Pesanan content tetap sama ... */
+        const totalActive = orderListDummy.filter(o => o.progress < 100).length;
+        const totalFinished = orderListDummy.filter(o => o.progress === 100).length;
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-clipboard-list text-accent-gold mr-3"></i> Daftar Pesanan (${orderListDummy.length} Total)
+            </h2>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button class="px-4 py-2 text-sm font-bold rounded-xl bg-accent-gold text-white shadow-md transition duration-150"><i class="fas fa-sync-alt mr-2"></i> Semua (${orderListDummy.length})</button>
+                <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-yellow-500 text-white hover:bg-yellow-600 transition duration-150"><i class="fas fa-cogs mr-2"></i> Sedang Proses (${totalActive})</button>
+                <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-green-500 text-white hover:bg-green-600 transition duration-150"><i class="fas fa-check-circle mr-2"></i> Selesai (${totalFinished})</button>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-light-grey-bg">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Pelanggan</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Pakaian</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Total</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Sisa Bayar</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Deadline</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${orderListDummy.map(order => `
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-accent-gold">${order.id}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary-dark">${order.customer}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-text">${order.product}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold">${formatRupiah(order.total)}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right ${order.progress < 100 ? 'text-red-600 font-bold' : 'text-green-600'}">
+                                        ${order.progress < 100 ? formatRupiah(order.total - order.dp) : formatRupiah(0)}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm ${order.deadline === '2025-11-23' ? 'text-red-600' : 'text-primary-dark'}">${order.deadline}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${order.status_class}">
+                                            ${order.status} (${order.progress}%)
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <a href="#" data-page="order-detail" data-order-id="${order.id}" class="text-accent-gold hover:text-primary-dark nav-link-custom font-semibold">Detail</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+    const getDashboardContent = () => { /* ... Dashboard content tetap sama ... */
+        const totalActive = orderListDummy.filter(o => o.progress < 100).length;
+        const totalFinished = orderListDummy.filter(o => o.progress === 100).length;
+        const criticalStock = inventoryData.filter(i => i.stock < i.critical).length;
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight">Executive Summary</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-accent-gold hover:shadow-xl transition duration-300">
+                    <div class="text-sm font-bold text-accent-gold mb-2 flex items-center"><i class="fas fa-clipboard-list mr-2"></i> Pesanan Aktif</div>
+                    <div class="text-3xl font-bold text-primary-dark">${totalActive} Pesanan</div>
+                    <p class="text-xs text-secondary-text mt-1">${totalActive} Pesanan sedang proses</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-green-600 hover:shadow-xl transition duration-300">
+                    <div class="text-sm font-bold text-green-600 mb-2 flex items-center"><i class="fas fa-chart-line mr-2"></i> Pendapatan Bulan Ini</div>
+                    <div class="text-3xl font-bold text-primary-dark">${formatRupiah(monthlyRevenue[3])}</div>
+                    <p class="text-xs text-secondary-text mt-1 text-green-600 font-semibold"><i class="fas fa-arrow-up"></i> +18% dari bulan lalu</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-red-600 hover:shadow-xl transition duration-300">
+                    <div class="text-sm font-bold text-red-600 mb-2 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Stok Kritis</div>
+                    <div class="text-3xl font-bold text-primary-dark">${criticalStock} Jenis</div>
+                    <p class="text-xs text-secondary-text mt-1">Perlu restock segera</p>
+                </div>
+                 <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-blue-600 hover:shadow-xl transition duration-300">
+                    <div class="text-sm font-bold text-blue-600 mb-2 flex items-center"><i class="fas fa-star mr-2"></i> Pesanan Selesai</div>
+                    <div class="text-3xl font-bold text-primary-dark">${totalFinished} Pcs (Bulan Ini)</div>
+                    <p class="text-xs text-secondary-text mt-1">Siap diambil pelanggan</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-color">
+                    <h3 class="text-xl font-bold text-primary-dark mb-4 border-b border-color pb-3 flex justify-between items-center">
+                        <i class="fas fa-chart-bar text-accent-gold mr-2"></i> Tren Pendapatan Tahunan
+                        <span class="text-sm font-semibold text-secondary-text">Rata-rata: ${formatRupiah(avgRevenue)}</span>
+                    </h3>
+                    <div class="flex items-end h-64 p-2">
+                        ${monthlyRevenue.map((rev, index) => {
+                            const maxRev = Math.max(...monthlyRevenue);
+                            const height = (rev / maxRev) * 90 + 10;
+                            const isCurrent = index === 3;
+                            const monthNames = ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'];
+                            return `
+                                <div class="flex flex-col items-center mx-1 flex-1 h-full justify-end">
+                                    <div title="${formatRupiah(rev)}" style="height: ${height}%;" class="w-full rounded-t-lg transition-all duration-500 ${isCurrent ? 'bg-accent-gold' : 'bg-gray-300 hover:bg-gray-400'}"></div>
+                                    <span class="text-xs mt-1 text-secondary-text">${monthNames[index]}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                 <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                    <h3 class="text-xl font-bold text-primary-dark mb-4 border-b border-color pb-3 flex items-center">
+                        <i class="fas fa-user-plus text-accent-gold mr-2"></i> Pelanggan Baru (Bulan Ini)
+                    </h3>
+                    <ul class="space-y-3">
+                        ${customerDataDummy.slice(0, 3).map(cust => `
+                            <li class="flex items-center p-3 bg-light-grey-bg rounded-lg">
+                                <img class="h-8 w-8 rounded-full object-cover mr-3 border border-color" src="https://ui-avatars.com/api/?name=${cust.name.split(' ').join('+')}&size=48&background=e0e0e0&color=6c757d" alt="User">
+                                <div>
+                                    <p class="font-semibold text-sm text-primary-dark">${cust.name}</p>
+                                    <p class="text-xs text-secondary-text">${cust.total_orders} Total Pesanan</p>
+                                </div>
+                                <span class="ml-auto text-xs text-green-600 font-bold"><i class="fas fa-check-circle"></i> New</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <button class="mt-4 w-full py-2 text-sm text-accent-gold border border-accent-gold rounded-xl hover:bg-yellow-50 transition font-bold" data-page="customer-data" onclick="loadPage('customer-data')">
+                         Lihat Semua Pelanggan
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                <h3 class="text-xl font-bold text-primary-dark mb-4 border-b border-color pb-3">
+                    <i class="fas fa-cogs text-accent-gold mr-2"></i> Antrean Produksi (${totalActive} Item Aktif)
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-light-grey-bg">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">#ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Pelanggan</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Deadline</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Progress</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${orderListDummy.filter(o => o.progress < 100).map(order => `
+                                 <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary-dark">${order.id}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-primary-dark">${order.customer}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm ${order.deadline === '2025-11-23' ? 'text-red-600 font-bold' : 'text-yellow-600 font-semibold'}">${order.deadline}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${order.status_class}">${order.status} (${order.progress}%)</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" data-page="order-detail" data-order-id="${order.id}" class="text-accent-gold hover:text-primary-dark nav-link-custom font-semibold">Detail</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+    const newOrderContent = `
+        <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+            <i class="fas fa-plus-circle text-accent-gold mr-3"></i> Buat Pesanan Baru
+        </h2>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-color space-y-6">
+            <h3 class="text-xl font-bold text-primary-dark border-b pb-2"><i class="fas fa-user mr-2 text-accent-gold"></i> Data Pelanggan</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="customer_name" class="block text-sm font-medium text-secondary-text mb-1">Nama Pelanggan</label>
+                    <input type="text" id="customer_name" placeholder="Cari atau Input Nama Baru" class="modern-input w-full p-2 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label for="customer_phone" class="block text-sm font-medium text-secondary-text mb-1">Nomor Telepon</label>
+                    <input type="text" id="customer_phone" placeholder="Contoh: 0812..." class="modern-input w-full p-2 rounded-xl text-sm">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="deadline" class="block text-sm font-medium text-secondary-text mb-1">Alamat Singkat</label>
+                    <textarea id="address" rows="1" class="modern-input w-full p-2 rounded-xl text-sm" placeholder="Contoh: Jl. Sudirman No. 12"></textarea>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-primary-dark border-b pb-2 pt-4"><i class="fas fa-list mr-2 text-accent-gold"></i> Detail Produk</h3>
+            <div id="product-items-container" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-6 gap-3 p-4 border rounded-xl bg-light-grey-bg">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <label class="block text-xs font-medium text-secondary-text mb-1">Nama Pakaian</label>
+                        <input type="text" placeholder="Jas Formal/Kebaya" class="modern-input w-full p-2 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-secondary-text mb-1">Qty</label>
+                        <input type="number" value="1" min="1" class="modern-input w-full p-2 rounded-xl text-sm text-right">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-secondary-text mb-1">Harga Satuan</label>
+                        <input type="text" placeholder="Rp 0" value="1.500.000" class="modern-input w-full p-2 rounded-xl text-sm text-right">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <label class="block text-xs font-medium text-secondary-text mb-1">Kain Digunakan</label>
+                        <select class="modern-input w-full p-2 rounded-xl text-sm">
+                            <option>Wool Italian (12.5m)</option>
+                            <option>Drill Premium (45m)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-4 lg:col-span-2">
+                        <label class="block text-xs font-medium text-secondary-text mb-1">Catatan Khusus</label>
+                        <input type="text" placeholder="Detail model, kancing, ukuran..." class="modern-input w-full p-2 rounded-xl text-sm">
+                    </div>
+                </div>
+            </div>
+            <button id="add-item-btn" class="text-blue-500 hover:text-blue-700 text-sm font-bold"><i class="fas fa-plus-circle mr-2"></i> Tambah Item Lain</button>
+
+            <h3 class="text-xl font-bold text-primary-dark border-b pb-2 pt-4"><i class="fas fa-calendar-alt mr-2 text-accent-gold"></i> Jadwal & Keuangan</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label for="deadline" class="block text-sm font-medium text-secondary-text mb-1">Tanggal Deadline</label>
+                    <input type="date" id="deadline" class="modern-input w-full p-2 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label for="total_cost" class="block text-sm font-medium text-secondary-text mb-1">Total Biaya (Otomatis)</label>
+                    <input type="text" id="total_cost" value="Rp 3.000.000" readonly class="modern-input w-full p-2 rounded-xl text-sm bg-gray-100 font-bold text-right">
+                </div>
+                <div>
+                    <label for="dp_amount" class="block text-sm font-medium text-secondary-text mb-1">Uang Muka (DP)</label>
+                    <input type="text" id="dp_amount" placeholder="Input DP" value="Rp 1.000.000" class="modern-input w-full p-2 rounded-xl text-sm text-right">
+                </div>
+            </div>
+        </div>
+    `;
+    const getCustomerDataContent = () => { /* ... Data Pelanggan content tetap sama ... */
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-users text-accent-gold mr-3"></i> Data Pelanggan (${customerDataDummy.length} Total)
+            </h2>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-light-grey-bg">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Nama Pelanggan</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Telepon</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Alamat Singkat</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Total Pesanan</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${customerDataDummy.map(cust => `
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary-dark">${cust.id}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-primary-dark">
+                                        <i class="fas fa-user-circle text-gray-400 mr-2"></i> ${cust.name}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-text">${cust.phone}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-text truncate max-w-xs">${cust.address}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-blue-600">${cust.total_orders}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <button class="text-blue-500 hover:text-blue-700 font-semibold text-xs"><i class="fas fa-eye mr-1"></i> Detail</button>
+                                        <button class="text-red-500 hover:text-red-700 font-semibold text-xs"><i class="fas fa-trash-alt mr-1"></i> Hapus</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+    const getInventoryContent = () => { /* ... Inventory Kain content tetap sama ... */
+        const criticalCount = inventoryData.filter(i => i.stock < i.critical).length;
+        const healthyCount = inventoryData.length - criticalCount;
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-warehouse text-accent-gold mr-3"></i> Inventory Stok Kain (${inventoryData.length} Jenis)
+            </h2>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button class="px-4 py-2 text-sm font-bold rounded-xl bg-accent-gold text-white shadow-md transition duration-150"><i class="fas fa-boxes mr-2"></i> Semua (${inventoryData.length})</button>
+                <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-green-500 text-white hover:bg-green-600 transition duration-150"><i class="fas fa-check-circle mr-2"></i> Stok Aman (${healthyCount})</button>
+                <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-500 text-white hover:bg-red-600 transition duration-150"><i class="fas fa-exclamation-triangle mr-2"></i> Stok Kritis (${criticalCount})</button>
+            </div>
+        
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-color">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-light-grey-bg">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Kode</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Nama & Warna</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Stok (Unit)</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Lokasi</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Harga Beli/M</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${inventoryData.map(item => {
+                                const isCritical = item.stock < item.critical;
+                                const stockClass = isCritical ? 'text-red-600 font-bold' : 'text-green-600';
+                                const statusPill = isCritical 
+                                    ? `<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"><i class="fas fa-exclamation-circle mr-1"></i> Kritis</span>`
+                                    : `<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Aman</span>`;
+
+                                return `
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-accent-gold">${item.code}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-primary-dark">${item.name} <span class="text-xs text-secondary-text">(${item.color})</span></td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right ${stockClass}">
+                                            ${item.stock.toFixed(1)} ${item.unit}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-text">${item.location}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right">${formatRupiah(item.price_per_meter)}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">${statusPill}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                            ${isCritical ? `<button class="text-red-500 hover:text-red-700 font-semibold text-xs"><i class="fas fa-dolly-flatbed mr-1"></i> Restock</button>` : ''}
+                                            <button class="text-blue-500 hover:text-blue-700 font-semibold text-xs"><i class="fas fa-edit mr-1"></i> Edit</button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+
+
+    // ==========================================================
+    // JS Logic for Navigation & Page Loading
+    // ==========================================================
+    
+    function loadPage(page, orderId = null) {
+        const mainContent = document.getElementById('main-content');
+        const mainHeader = document.getElementById('main-header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Reset class 'active' di Sidebar
+        navLinks.forEach(link => {
+            link.classList.remove('active', 'bg-accent-gold', 'text-white', 'font-bold', 'hover:opacity-90');
+            link.classList.add('text-gray-600');
+        });
+
+        // Tentukan konten, header, dan link aktif utama
+        let content, header, title, activeLinkName;
+
+        if (page === 'dashboard') {
+            content = getDashboardContent(); header = dashboardHeader; title = 'Dashboard Utama Tailor CRM'; activeLinkName = 'dashboard';
+        } else if (page === 'order-list') {
+            content = getOrderListContent(); header = orderListHeader; title = 'Daftar Pesanan Tailor CRM'; activeLinkName = 'order-list';
+        } else if (page === 'order-detail') {
+            // Dalam implementasi nyata, orderId akan digunakan untuk mengambil data spesifik
+            const activeOrder = orderData; // Menggunakan dummy data global untuk demo
+            content = getOrderDetailContent(activeOrder); header = orderDetailHeader; title = `Detail Pesanan ${activeOrder.id} Tailor CRM`; activeLinkName = 'order-list';
+        } else if (page === 'new-order') {
+            content = newOrderContent; header = newOrderHeader; title = 'Buat Pesanan Baru Tailor CRM'; activeLinkName = 'order-list';
+        } else if (page === 'customer-data') {
+            content = getCustomerDataContent(); header = customerDataHeader; title = 'Data Pelanggan Tailor CRM'; activeLinkName = 'customer-data';
+        } else if (page === 'inventory') {
+            content = getInventoryContent(); header = inventoryHeader; title = 'Inventory Kain Tailor CRM'; activeLinkName = 'inventory';
+        }
+
+        mainContent.innerHTML = content;
+        mainHeader.innerHTML = header;
+        document.title = title;
+        
+        // Set Nav Link Aktif Baru (Minimalis Light)
+        const activeLink = document.querySelector(`.nav-link[data-page="${activeLinkName}"]`);
+        if (activeLink) {
+             activeLink.classList.add('active', 'bg-accent-gold', 'text-white', 'font-bold', 'hover:opacity-90');
+             activeLink.classList.remove('text-gray-600'); 
+        }
+        
+        setupEventListeners();
+        document.getElementById('wrapper').classList.remove('sidebar-toggled');
+    }
+
+    // Menyiapkan event listeners setelah konten dimuat
+    function setupEventListeners() {
+        // Navigasi Links
+        document.querySelectorAll('.nav-link[data-page], .nav-link-custom[data-page]').forEach(link => {
+            link.onclick = (e) => {
+                e.preventDefault();
+                const page = e.currentTarget.getAttribute('data-page');
+                const orderId = e.currentTarget.getAttribute('data-order-id');
+                loadPage(page, orderId);
+            };
+        });
+        
+        // Tambahkan event listener untuk tombol navigasi yang baru ditambahkan di dashboard
+        document.getElementById('main-content').querySelectorAll('[data-page]').forEach(btn => {
+            btn.onclick = (e) => {
+                e.preventDefault();
+                loadPage(e.currentTarget.getAttribute('data-page'));
+            };
+        });
+    }
+
+    // Load halaman default saat pertama kali dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+        loadPage('order-detail'); // Mengarahkan langsung ke halaman detail untuk melihat hasilnya
+    });
+
+</script>
+
+</body>
+</html>

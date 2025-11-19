@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Minimalist Tailor - Bespoke Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Clean Look: Menggunakan Inter untuk teks utama, Lora untuk judul */
+        .font-sans-modern { font-family: 'Inter', sans-serif; }
+        .font-serif-title { font-family: 'Lora', serif; }
+        
+        /* Gambar Hero: Pastikan gambar memiliki komposisi yang bersih */
+        .hero-bg {
+            background-image: url('hero.jpg');
+            background-size: cover;
+            background-position: center 40%;
+            /* opacity backgrount */
+            opacity: 0.9;
+        }
+
+        /* Gaya garis divider super minimalis */
+        .divider-minimal {
+            border-top: 1px solid #e5e7eb; /* gray-200 */
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans-modern">
+
+    <header class="sticky top-0 bg-white/95 backdrop-blur-sm z-50 py-5">
+        <div class="container mx-auto px-4 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-serif-title font-bold tracking-widest text-gray-900">
+                THE MINIMALIST
+            </a>
+            
+            <nav class="hidden lg:flex space-x-10 text-sm tracking-wide">
+                <a href="#services" class="font-medium text-gray-600 hover:text-gray-900 transition duration-300">Layanan</a>
+                <a href="#process" class="font-medium text-gray-600 hover:text-gray-900 transition duration-300">Alur</a>
+                <a href="#gallery" class="font-medium text-gray-600 hover:text-gray-900 transition duration-300">Koleksi</a>
+                <a href="#faq" class="font-medium text-gray-600 hover:text-gray-900 transition duration-300">FAQ</a>
+            </nav>
+            
+            <a href="#appointment" class="hidden lg:block border border-gray-900 text-gray-900 px-5 py-2 text-sm hover:bg-gray-900 hover:text-white transition duration-300">
+                Buat Janji Temu
+            </a>
+            
+            <button class="lg:hidden text-gray-800 focus:outline-none p-2 hover:bg-gray-100 rounded">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-bg h-[80vh] md:h-[95vh] flex items-center relative mb-20 md:mb-32">
+            <div class="absolute inset-0 bg-white/10"></div>
+            <div class="container mx-auto px-4 md:px-12 relative z-10 text-left md:w-3/4 lg:w-1/2 ml-0 md:ml-12 ">
+                
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-serif-title font-light tracking-tight mb-6 ">
+                    Menciptakan <br> Kesederhanaan.
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-lg font-light text-gray-700 leading-relaxed ">
+                    Kami mendefinisikan kembali Tailoring. Murni. Fungsional. Tanpa kompromi.
+                </p>
+                <a href="#gallery" class=" font-medium tracking-wider border-b-2 border-gray-900 pb-1 hover:text-gray-600 transition duration-300 inline-flex items-center text-sm uppercase">
+                    Jelajahi Koleksi 
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-12 max-w-3xl text-center">
+                <blockquote class="text-2xl md:text-3xl font-serif-title italic leading-relaxed text-gray-800">
+                    "Elegan bukan hanya tentang terlihat baik, tapi tentang merasa nyaman dan otentik dalam pakaian yang dibuat hanya untuk Anda."
+                </blockquote>
+                <p class="mt-8 text-sm font-medium uppercase tracking-widest text-gray-500">— Pendiri, The Minimalist</p>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-4 md:px-12">
+                <h2 class="text-4xl font-serif-title mb-16 text-center">Proposisi Nilai</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
+                    
+                    <div class="border-t pt-4 divider-minimal">
+                        <span class="text-3xl font-light block mb-3 text-gray-700">01.</span>
+                        <h3 class="text-2xl font-serif-title mb-2">Presisi Kustom</h3>
+                        <p class="text-gray-600">Setiap jahitan dibuat berdasarkan pola yang sepenuhnya unik. Tidak ada yang standar.</p>
+                    </div>
+                    
+                    <div class="border-t pt-4 divider-minimal">
+                        <span class="text-3xl font-light block mb-3 text-gray-700">02.</span>
+                        <h3 class="text-2xl font-serif-title mb-2">Material Terbaik</h3>
+                        <p class="text-gray-600">Hanya menggunakan wol, linen, dan katun terbaik dari pabrik Eropa terpilih.</p>
+                    </div>
+                    
+                    <div class="border-t pt-4 divider-minimal">
+                        <span class="text-3xl font-light block mb-3 text-gray-700">03.</span>
+                        <h3 class="text-2xl font-serif-title mb-2">Desain Abadi</h3>
+                        <p class="text-gray-600">Fokus pada siluet klasik yang disederhanakan untuk mode kontemporer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-12 max-w-4xl">
+                <h2 class="text-4xl font-serif-title mb-16 text-center">Alur Pembuatan</h2>
+                
+                <div class="relative">
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-gray-300"></div>
+                    
+                    <div class="space-y-12">
+                        
+                        <div class="flex flex-col md:flex-row md:justify-start items-start md:space-x-12 relative">
+                            <div class="md:w-1/2 md:text-right">
+                                <span class="text-sm font-medium uppercase tracking-widest text-gray-500">Langkah 01</span>
+                                <h3 class="text-2xl font-serif-title mt-1 mb-2">Sesi Konsultasi</h3>
+                                <p class="text-gray-600">Diskusi kebutuhan, pemilihan bahan, dan pengambilan lebih dari 30 pengukuran presisi.</p>
+                            </div>
+                            <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-900 border-4 border-white z-10"></div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:justify-end items-start md:space-x-12 relative md:ml-auto">
+                             <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-900 border-4 border-gray-50 z-10"></div>
+                            <div class="md:w-1/2 md:text-left md:order-2">
+                                <span class="text-sm font-medium uppercase tracking-widest text-gray-500">Langkah 02</span>
+                                <h3 class="text-2xl font-serif-title mt-1 mb-2">Pemotongan Pola Unik</h3>
+                                <p class="text-gray-600">Pola khusus Anda dibuat dari nol, memastikan *fit* yang belum pernah Anda rasakan sebelumnya.</p>
+                            </div>
+                            <div class="md:w-1/2 md:text-right md:order-1"></div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:justify-start items-start md:space-x-12 relative">
+                             <div class="md:w-1/2 md:text-right">
+                                <span class="text-sm font-medium uppercase tracking-widest text-gray-500">Langkah 03</span>
+                                <h3 class="text-2xl font-serif-title mt-1 mb-2">Sesi Fitting</h3>
+                                <p class="text-gray-600">Kami melakukan satu atau dua kali *fitting* untuk penyesuaian yang sangat detail.</p>
+                            </div>
+                            <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-900 border-4 border-white z-10"></div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:justify-end items-start md:space-x-12 relative md:ml-auto">
+                             <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-900 border-4 border-gray-50 z-10"></div>
+                            <div class="md:w-1/2 md:text-left md:order-2">
+                                <span class="text-sm font-medium uppercase tracking-widest text-gray-500">Langkah 04</span>
+                                <h3 class="text-2xl font-serif-title mt-1 mb-2">Penyerahan & Garansi</h3>
+                                <p class="text-gray-600">Busana Anda siap. Kami juga menyediakan garansi penyesuaian pasca-penyerahan.</p>
+                            </div>
+                            <div class="md:w-1/2 md:text-right md:order-1"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-20 md:py-32">
+            <div class="container mx-auto px-4 md:px-12">
+                <h2 class="text-4xl font-serif-title text-center mb-16">Karya Minimalis</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <img src="https://images.unsplash.com/photo-1593026315580-0a256910606f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=600" alt="Setelan Kustom Pria" class="w-full h-64 md:h-96 object-cover hover:opacity-90 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1621532057748-0d170422c546?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=600" alt="Detail Kerah Kemeja" class="w-full h-64 md:h-96 object-cover hover:opacity-90 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1621532057635-430349666c88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=600" alt="Setelan Penuh" class="w-full h-64 md:h-96 object-cover hover:opacity-90 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1596700816928-8427f1747683?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=600" alt="Aksesori Dasi" class="w-full h-64 md:h-96 object-cover hover:opacity-90 transition duration-300">
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#appointment" class="text-gray-900 font-medium tracking-wider border border-gray-900 px-8 py-3 text-sm uppercase hover:bg-gray-900 hover:text-white transition duration-300">
+                        Lihat Lebih Banyak Karya
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-4 md:px-12 max-w-4xl">
+                <h2 class="text-4xl font-serif-title text-center mb-16">Pertanyaan</h2>
+                
+                <div class="space-y-4">
+                    <details class="bg-white p-5 rounded-none shadow-none border-b border-gray-300 transition cursor-pointer group">
+                        <summary class="flex justify-between items-center text-lg font-medium text-gray-800 tracking-wide">
+                            Apakah saya perlu memiliki ide desain sebelum konsultasi?
+                            <span class="group-open:rotate-180 transform transition duration-300">
+                                <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-gray-600 border-t pt-4 text-sm">
+                            Tidak. Penjahit ahli kami akan memandu Anda melalui semua opsi gaya, mulai dari *lapel* hingga jenis kancing. Cukup datang dengan pikiran terbuka.
+                        </p>
+                    </details>
+                    
+                    <details class="bg-white p-5 rounded-none shadow-none border-b border-gray-300 transition cursor-pointer group">
+                        <summary class="flex justify-between items-center text-lg font-medium text-gray-800 tracking-wide">
+                            Berapa rentang harga untuk satu setelan Bespoke?
+                            <span class="group-open:rotate-180 transform transition duration-300">
+                                <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-gray-600 border-t pt-4 text-sm">
+                            Harga kami bervariasi tergantung pada pilihan kain dan tingkat personalisasi. Rentang harga detail akan diberikan selama konsultasi awal.
+                        </p>
+                    </details>
+                    
+                    <details class="bg-white p-5 rounded-none shadow-none border-b border-gray-300 transition cursor-pointer group">
+                        <summary class="flex justify-between items-center text-lg font-medium text-gray-800 tracking-wide">
+                            Apakah Anda menawarkan pakaian wanita kustom?
+                            <span class="group-open:rotate-180 transform transition duration-300">
+                                <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-gray-600 border-t pt-4 text-sm">
+                            Ya, kami melayani Bespoke untuk Pria dan Wanita, termasuk celana, rok, dan gaun formal.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="appointment" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-4 md:px-12 text-center max-w-3xl">
+                <h2 class="text-5xl font-serif-title mb-6">Mulai Dengan Satu Klik.</h2>
+                <p class="text-xl mb-10 text-gray-600">
+                    Jadwalkan pertemuan 30 menit gratis di studio kami.
+                </p>
+                <a href="#" class="bg-gray-900 text-white font-medium px-10 py-4 text-lg hover:bg-gray-700 transition duration-300 shadow-xl">
+                    Pesan Konsultasi
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-100 text-gray-700 py-12">
+        <div class="container mx-auto px-4 md:px-12 grid grid-cols-2 md:grid-cols-5 gap-8">
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="text-xl font-serif-title font-bold mb-4">THE MINIMALIST</h4>
+                <p class="text-sm">Tailoring murni dan sederhana.</p>
+            </div>
+            <div>
+                <h4 class="text-base font-semibold mb-4 uppercase tracking-wider">Navigasi</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#services" class="hover:text-gray-900 transition">Layanan</a></li>
+                    <li><a href="#process" class="hover:text-gray-900 transition">Alur Kustom</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-base font-semibold mb-4 uppercase tracking-wider">Hubungi</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>(021) 999-000</li>
+                    <li>info@minimalist.id</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-base font-semibold mb-4 uppercase tracking-wider">Ikuti</h4>
+                <div class="flex space-x-4 text-gray-500">
+                    <a href="#" class="hover:text-gray-900 transition">IG</a>
+                    <a href="#" class="hover:text-gray-900 transition">FB</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-10 pt-6 divider-minimal text-center text-xs text-gray-500">
+            &copy; 2025 The Minimalist. Dibuat dengan presisi.
+        </div>
+    </footer>
+
+</body>
+</html>

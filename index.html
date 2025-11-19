@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unique Atelier - Premium Tailor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Variabel Warna Kustom */
+        :root {
+            --primary-dark: #1a1a1a;
+            /* Almost black for text and deep elements */
+            --primary-light: #ffffff;
+            /* Pure white */
+            --accent-gold: #c2a16d;
+            /* Elegant gold/tan for highlights */
+            --secondary-text: #6c757d;
+            /* Muted grey for descriptions */
+            --light-grey-bg: #f8f9fa;
+            /* Very light grey for subtle sections */
+            --border-color: rgba(0, 0, 0, 0.1);
+            /* Soft border for subtle divisions */
+        }
+
+        /* Reset & Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-dark);
+            background-color: var(--primary-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Utility Classes (Custom & Bootstrap Overrides) */
+        .h1,
+        .h2,
+        .h3,
+        .h4,
+        .h5,
+        .h6,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--primary-dark);
+        }
+
+        .display-1,
+        .display-2,
+        .display-3,
+        .display-4,
+        .display-5,
+        .display-6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        .text-accent-gold {
+            color: var(--accent-gold) !important;
+        }
+
+        .bg-light-grey {
+            background-color: var(--light-grey-bg) !important;
+        }
+
+        .section-spacing {
+            padding: 8rem 0;
+            /* Generous vertical spacing */
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: transparent !important;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .navbar-scrolled {
+            background-color: var(--primary-light) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-dark) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-gold);
+        }
+
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-dark) !important;
+            margin: 0 1rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+            left: 15%;
+        }
+
+        .btn-custom {
+            background-color: var(--accent-gold);
+            border: none;
+            color: var(--primary-light);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 0.25rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #a08459;
+            transform: translateY(-2px);
+            color: var(--primary-light);
+        }
+
+        .btn-outline-dark-custom {
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 0.25rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-outline-dark-custom:hover {
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+        }
+
+
+        /* Hero Section */
+        .hero-main {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-main::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.05);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--secondary-text);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Featured Products Section (Our Creations) */
+        .featured-product-card {
+            background-color: var(--primary-light);
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .featured-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .featured-product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .featured-product-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .featured-product-card .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-product-card .card-text {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+        }
+
+        /* About Us (The Atelier) */
+        .about-image {
+            height: 500px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0.5rem;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Services Section (Our Approach) */
+        .service-item {
+            text-align: center;
+            padding: 2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .service-item:hover {
+            background-color: var(--light-grey-bg);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-description {
+            color: var(--secondary-text);
+        }
+
+        /* Portfolio/Catalog Section (The Latest Creations) */
+        .portfolio-grid img {
+            width: 100%;
+            height: 450px;
+            /* Tinggi gambar yang konsisten */
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-grid .col:hover img {
+            transform: scale(1.03);
+        }
+
+        .portfolio-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .portfolio-subtitle {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+
+        /* Booking Call to Action */
+        .cta-booking {
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            padding: 6rem 0;
+        }
+
+        .cta-booking .btn-custom {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        .footer-brand span {
+            color: var(--accent-gold);
+        }
+
+        /* Modal Customization */
+        /* .modal-content {
+            border-radius: 0.5rem;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            border-bottom: none;
+            padding: 1.5rem 2rem 0.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .modal-body {
+            padding: 0.5rem 2rem 2rem;
+        } */
+
+        .form-control,
+        .form-select {
+            border-radius: 0.25rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 0.25rem rgba(194, 161, 109, 0.25);
+            /* accent-gold with opacity */
+            outline: none;
+        }
+
+        .text-success-message {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+            padding: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        /* di layar kecil dan tablet */
+        @media (max-width: 767px) {
+            .navbar-collapse {
+                background-color: var(--primary-dark);
+            }
+
+            .hero-title{
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
+            <div class="container-fluid px-5">
+                <a class="navbar-brand" href="#">
+                    <span>The</span>Atelier
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <a class="nav-link" href="#our-creations">Koleksi</a>
+                        <a class="nav-link" href="#the-atelier">Tentang Kami</a>
+                        <a class="nav-link" href="#our-approach">Layanan</a>
+                        <a class="nav-link" href="#latest-creations">Portofolio</a>
+                        <a class="nav-link" href="#testimonials">Testimoni</a>
+                    </div>
+                    <button type="button" class="btn btn-custom ms-lg-3 d-none d-lg-block" data-bs-toggle="modal"
+                        data-bs-target="#appointmentModal">
+                        Booking Konsultasi
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-main"
+            style="background-image: url(hero.jpg)">
+            <div class="container text-center text-lg-start">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 offset-lg-2">
+                        <h1 class="hero-title text-center text-light">Masterpiece Busana yang Dibuat Khusus.</h1>
+                        <p class="hero-subtitle text-center mx-auto text-light">Definisikan gaya pribadi Anda dengan
+                            karya seni yang dibuat khusus,
+                            mencerminkan keahlian dan presisi tak tertandingi.</p>
+                        <div class="text-center">
+                            <button type="button" class="btn btn-custom btn-lg mt-3" data-bs-toggle="modal"
+                                data-bs-target="#appointmentModal">
+                                Jadwalkan Konsultasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="our-creations" class="section-spacing bg-light-grey">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="h1 mb-3">Our Creations</h2>
+                    <p class="lead text-secondary-text">Jelajahi beberapa karya kami yang paling dicari, di mana setiap
+                        potongan menceritakan sebuah kisah tentang keahlian dan keanggunan abadi.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="featured-product-card">
+                            <img src="/asset/batik.jpg"
+                                alt="Modern Business Suit">
+                            <div class="card-body">
+                                <h3 class="card-title">The Executive Suit</h3>
+                                <p class="card-text">Lana Wool, Slim Fit. Elegansi untuk pria modern.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="featured-product-card">
+                            <img src="/asset/pdh.jpg"
+                                alt="Evening Gown">
+                            <div class="card-body">
+                                <h3 class="card-title">Haute Gala Gown</h3>
+                                <p class="card-text">Silk Chiffon, Hand Embroidered. Memukau di setiap acara.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="featured-product-card">
+                            <img src="/asset/kemeja.jpg"
+                                alt="Custom Shirt">
+                            <div class="card-body">
+                                <h3 class="card-title">Signature Unique Shirt</h3>
+                                <p class="card-text">Egyptian Cotton, French Cuffs. Detail personal yang mewah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="the-atelier" class="section-spacing">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="bg-hero.jpg"
+                            alt="The Atelier Workspace" class="img-fluid about-image">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="about-title">The Atelier</h2>
+                        <p class="lead text-secondary-text mb-4">
+                            Di The Atelier, kami percaya pada seni menjahit yang tak lekang oleh waktu. Setiap karya
+                            adalah hasil dari dedikasi mendalam, keahlian tradisional, dan visi modern. Kami menciptakan
+                            pakaian yang tidak hanya pas sempurna, tetapi juga merefleksikan identitas unik Anda.
+                        </p>
+                        <p class="text-secondary-text">
+                            Dari pemilihan kain mewah hingga detail jahitan tangan yang teliti, kami memastikan setiap
+                            aspek busana Anda dirancang untuk kesempurnaan. Temukan pengalaman unik yang benar-benar
+                            eksklusif bersama kami.
+                        </p>
+                        <a href="#bookingModal" class="btn btn-outline-dark-custom mt-4" data-bs-toggle="modal">Pelajari Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="our-approach" class="section-spacing bg-light-grey">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="h1 mb-3">Our Approach</h2>
+                    <p class="lead text-secondary-text">Proses kami dirancang untuk memberikan Anda pengalaman unik
+                        yang
+                        mulus dan tak terlupakan, dengan fokus pada detail dan personalisasi.</p>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-md-4">
+                        <div class="service-item">
+                            <div class="service-icon">💡</div>
+                            <h3 class="service-title">Visi & Konsultasi</h3>
+                            <p class="service-description">Kami mendengarkan ide Anda, menawarkan saran ahli untuk
+                                menciptakan desain yang sempurna.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-item">
+                            <div class="service-icon">📏</div>
+                            <h3 class="service-title">Pengukuran Presisi</h3>
+                            <p class="service-description">Setiap ukuran diambil dengan akurasi tertinggi untuk busana
+                                yang pas sempurna.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-item">
+                            <div class="service-icon">🧵</div>
+                            <h3 class="service-title">Pengerjaan Tangan</h3>
+                            <p class="service-description">Dari potongan hingga jahitan, setiap detail dibuat dengan
+                                tangan ahli.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latest-creations" class="section-spacing">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="h1 mb-3">The Latest Creations</h2>
+                    <p class="lead text-secondary-text">Koleksi terbaru dari karya unik kami, yang menampilkan
+                        tren terkini dan keahlian abadi.</p>
+                </div>
+
+                <div class="row g-4 portfolio-grid">
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model1.jpg"
+                                alt="Gaun Malam Elegan">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Emerald Silk Gown</h4>
+                                <p class="portfolio-subtitle">Desain Haute Couture, Silk Chiffon</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model2.jpg"
+                                alt="Setelan Pria Modern">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Navy Unique Suit</h4>
+                                <p class="portfolio-subtitle">Wool Super 150s, Modern Slim Fit</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model3.jpg"
+                                alt="Kemeja Formal Wanita">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Tailored Linen Shirt</h4>
+                                <p class="portfolio-subtitle">French Linen, Relaxed Fit</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model4.jpg"
+                                alt="Tuxedo Pria Klasik">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Classic Black Tuxedo</h4>
+                                <p class="portfolio-subtitle">Italian Wool, Satin Lapel</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model5.jpg"
+                                alt="Gaun Pengantin Kustom">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Custom Bridal Gown</h4>
+                                <p class="portfolio-subtitle">Lace & Tulle, A-Line Silhouette</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <a href="#" class="d-block text-decoration-none">
+                            <img src="/asset/model6.jpg"
+                                alt="Vest Pria Formal">
+                            <div class="pt-3">
+                                <h4 class="portfolio-title">Elegant Wool Vest</h4>
+                                <p class="portfolio-subtitle">Merino Wool, Classic Fit</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-spacing bg-light-grey">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="h1 mb-3">What Our Clients Say</h2>
+                    <p class="lead text-secondary-text">Dengarkan langsung dari klien kami yang puas tentang pengalaman
+                        mereka
+                        dengan layananunikThe Atelier.</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-4 bg-white shadow-sm h-100 border-start border-3 border-accent-gold">
+                            <p class="fst-italic mb-3 text-secondary-text">"Kualitas jahitan dan perhatian terhadap detail
+                                sangat luar biasa. Jas saya terasa seperti dibuat khusus untuk saya."</p>
+                            <h5 class="fw-bold mb-0">Budi Santoso</h5>
+                            <small class="text-muted">Profesional Muda</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-4 bg-white shadow-sm h-100 border-start border-3 border-accent-gold">
+                            <p class="fst-italic mb-3 text-secondary-text">"Gaun malam saya sempurna. Saya menerima
+                                banyak pujian. Terima kasih The Atelier!"</p>
+                            <h5 class="fw-bold mb-0">Citra Dewi</h5>
+                            <small class="text-muted">Socialite</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-4 bg-white shadow-sm h-100 border-start border-3 border-accent-gold">
+                            <p class="fst-italic mb-3 text-secondary-text">"Saya tidak pernah punya kemeja yang pas
+                                sebaik ini. Layanan personalnya juga sangat mengesankan."
+                                <h5 class="fw-bold mb-0">Rizky Ardiansyah</h5>
+                            <small class="text-muted">Desainer Interior</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-booking">
+            <div class="container text-center">
+                <h2 class="display-5 fw-bold text-light mb-3">Mulai Perjalanan Unique Anda</h2>
+                <p class="lead text-light opacity-75 mb-5 mx-auto" style="max-width: 700px;">
+                    Busana impian Anda hanya selangkah lagi. Jadwalkan konsultasi pribadi dengan *master tailor* kami hari ini.
+                </p>
+                <button type="button" class="btn btn-custom btn-lg" data-bs-toggle="modal"
+                    data-bs-target="#appointmentModal">
+                    Booking Konsultasi Gratis
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="footer-brand mb-3"><span>The</span>Atelier</h5>
+                    <p class="small">Menciptakan busana yang abadi, satu per satu, dengan presisi dan gairah.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="text-light text-uppercase mb-3 fw-bold">Navigasi</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#our-creations">Koleksi</a></li>
+                        <li><a href="#the-atelier">Tentang</a></li>
+                        <li><a href="#our-approach">Layanan</a></li>
+                        <li><a href="#latest-creations">Portofolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-light text-uppercase mb-3 fw-bold">Kontak</h6>
+                    <ul class="list-unstyled small">
+                        <li>Email: info@theatelier.com</li>
+                        <li>Telepon: +62 812 XXXX XXXX</li>
+                        <li>Jl. Sudirman No. 18, Jakarta</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-light text-uppercase mb-3 fw-bold">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat Penggunaan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+            <div class="text-center small">
+                &copy; 2025 The Unique Atelier. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+
+<div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content shadow-lg border-0 rounded-lg">
+            
+            <div class="modal-header border-bottom sticky-top bg-white p-4">
+                <h5 class="modal-title h4 text-dark font-weight-bold" id="appointmentModalLabel" style="font-family: 'Lora', serif;">
+                    Jadwalkan Konsultasi
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4"> 
+                <form action="#" method="POST" id="appointmentForm"> 
+                    
+                    <div class="mb-5">
+                        <h4 class="h5 font-weight-bold mb-3 border-start border-4 border-dark ps-3">1. Informasi Identitas</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nama_lengkap" class="form-label text-secondary">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" id="nama_lengkap" name="nama_lengkap" required class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="whatsapp" class="form-label text-secondary">Nomor WhatsApp (Aktif) <span class="text-danger">*</span></label>
+                                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="081234567890" class="form-control form-control-sm">
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label for="instansi" class="form-label text-secondary">Instansi/Perusahaan (Opsional)</label>
+                            <input type="text" id="instansi" name="instansi" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="h5 font-weight-bold mb-3 border-start border-4 border-dark ps-3">2. Waktu & Tujuan Kedatangan</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="tanggal_datang" class="form-label text-secondary">Tanggal <span class="text-danger">*</span></label>
+                                <input type="date" id="tanggal_datang" name="tanggal_datang" required class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-8">
+                                <label for="jam_datang" class="form-label text-secondary">Jam Kedatangan <span class="text-danger">*</span></label>
+                                <select id="jam_datang" name="jam_datang" required class="form-select form-select-sm">
+                                    <option value="" disabled selected>Pilih Jam (09:00 - 17:00)</option>
+                                    <option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option>
+                                    <option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option>
+                                    <option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option>
+                                    <option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option>
+                                    <option value="16:00">16:00</option><option value="16:30">16:30</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label for="tujuan_datang" class="form-label text-secondary">Tujuan Kedatangan <span class="text-danger">*</span></label>
+                            <select id="tujuan_datang" name="tujuan_datang" required class="form-select form-select-sm">
+                                <option value="" disabled selected>Pilih Tujuan (Inti Appointment)</option>
+                                <option value="konsultasi">Konsultasi Model & Bahan</option>
+                                <option value="pengukuran">Pengukuran Badan</option>
+                                <option value="fitting1">Fitting 1 (Pengepasana Awal)</option>
+                                <option value="fitting_final">Fitting Final & Pengambilan</option>
+                                <option value="permak">Permak / Perbaikan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="h5 font-weight-bold mb-3 border-start border-4 border-dark ps-3">3. Spesifikasi Pesanan</h4>
+                        
+                        <div class="mb-4">
+                            <span class="d-block form-label text-secondary">Kategori Pakaian <span class="text-danger">*</span></span>
+                            <div class="row g-2 small">
+                                <div class="col-6 col-sm-4 form-check">
+                                    <input class="form-check-input" type="checkbox" name="kategori[]" value="jas" id="kategoriJas">
+                                    <label class="form-check-label text-dark" for="kategoriJas">Jas Formal / Wedding</label>
+                                </div>
+                                <div class="col-6 col-sm-4 form-check">
+                                    <input class="form-check-input" type="checkbox" name="kategori[]" value="batik" id="kategoriBatik">
+                                    <label class="form-check-label text-dark" for="kategoriBatik">Batik (Kemeja/Dress)</label>
+                                </div>
+                                <div class="col-6 col-sm-4 form-check">
+                                    <input class="form-check-input" type="checkbox" name="kategori[]" value="seragam" id="kategoriSeragam">
+                                    <label class="form-check-label text-dark" for="kategoriSeragam">Seragam Dinas (PDH/PDL)</label>
+                                </div>
+                                <div class="col-6 col-sm-4 form-check">
+                                    <input class="form-check-input" type="checkbox" name="kategori[]" value="celana" id="kategoriCelana">
+                                    <label class="form-check-label text-dark" for="kategoriCelana">Celana Formal</label>
+                                </div>
+                                <div class="col-6 col-sm-4 form-check">
+                                    <input class="form-check-input" type="checkbox" name="kategori[]" value="lainnya" id="kategoriLainnya">
+                                    <label class="form-check-label text-dark" for="kategoriLainnya">Lainnya</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="d-block form-label text-secondary">Sumber Bahan/Kain <span class="text-danger">*</span></span>
+                            <div class="d-flex flex-column flex-sm-row small">
+                                <div class="form-check me-4">
+                                    <input class="form-check-input" type="radio" name="sumber_bahan" value="bawa_sendiri" id="bahanBawaSendiri" required>
+                                    <label class="form-check-label text-dark" for="bahanBawaSendiri">Bawa Kain Sendiri</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="sumber_bahan" value="beli_di_tailor" id="bahanBeliDiTailor" required>
+                                    <label class="form-check-label text-dark" for="bahanBeliDiTailor">Beli di Tailor</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="deadline" class="form-label text-secondary">Estimasi Deadline (Tanggal Dipakai)</label>
+                            <input type="date" id="deadline" name="deadline" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="h5 font-weight-bold mb-3 border-start border-4 border-dark ps-3">4. Data Tambahan</h4>
+                        
+                        <div class="mb-4">
+                            <label for="referensi_model" class="form-label text-secondary">Upload Referensi Model (Image/Foto)</label>
+                            <input type="file" id="referensi_model" name="referensi_model" accept="image/*" class="form-control form-control-sm">
+                        </div>
+
+                        <div>
+                            <label for="catatan_khusus" class="form-label text-secondary">Catatan Khusus</label>
+                            <textarea id="catatan_khusus" name="catatan_khusus" rows="3" placeholder="Contoh: Saya agak bungkuk, butuh ukuran Big Size, Untuk pernikahan tanggal sekian..." class="form-control form-control-sm"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top pt-3">
+                <button type="submit" form="appointmentForm" class="btn btn-dark btn-lg w-100 shadow-sm transition-ease">
+                    Kirim Permintaan Konsultasi
+                </button>
+                <p class="text-muted small mt-2 w-100 text-center">Permintaan Anda akan dikonfirmasi via WhatsApp dalam 1x24 jam.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- 1. Skrip untuk Navbar Scrolled Effect (Dibiarkan Sesuai Asli) ---
+        // Catatan: Kelas CSS untuk 'navbar-custom' dan 'navbar-scrolled' tidak ada
+        // di sini dan harus didefinisikan secara terpisah (di file CSS Anda).
+        const navbar = document.querySelector('.navbar-custom');
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            if (navbar) { // Cek apakah navbar ada
+                if (window.scrollY > scrollThreshold) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            }
+        });
+
+
+        // --- 2. Skrip untuk Form Submission (Diperbaiki) ---
+
+        // Tambahkan ID ke form di Modal Anda, lalu referensikan di sini.
+        // Asumsi: Form di modal kini memiliki ID="appointmentForm"
+        const appointmentForm = document.querySelector('#appointmentModal form');
+        const modalBody = document.querySelector('#appointmentModal .modal-body');
+        const modalFooter = document.querySelector('#appointmentModal .modal-footer');
+        
+        // Buat elemen untuk pesan sukses
+        const successMessage = document.createElement('div');
+        successMessage.id = 'successMessage';
+        successMessage.className = 'alert alert-success mt-4 text-center';
+        successMessage.style.display = 'none';
+        modalBody.parentNode.insertBefore(successMessage, modalBody.nextSibling); // Masukkan setelah modal body
+
+        if (appointmentForm) {
+            appointmentForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Dapatkan nilai dari input yang BENAR
+                const nameInput = document.getElementById('nama_lengkap');
+                const dateInput = document.getElementById('tanggal_datang');
+
+                const name = nameInput ? nameInput.value : 'Pelanggan';
+                const date = dateInput ? dateInput.value : 'yang ditentukan';
+
+                // Sembunyikan form dan tampilkan pesan sukses
+                modalBody.style.display = 'none';
+                modalFooter.style.display = 'none';
+
+                successMessage.innerHTML = `
+                    <h5 class="alert-heading">✅ Permintaan Terkirim!</h5>
+                    <p>Terima kasih, <b>${name}</b>! Janji temu untuk tanggal <b>${date}</b> telah kami terima.</p>
+                    <hr>
+                    <p class="mb-0 small">Kami akan segera menghubungi Anda via WhatsApp dalam 1x24 jam untuk konfirmasi.</p>
+                `;
+                successMessage.style.display = 'block';
+
+                // Optional: Tutup modal secara otomatis setelah 5 detik
+                setTimeout(() => {
+                    const modalElement = document.getElementById('appointmentModal');
+                    const modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                    }
+                }, 5000);
+            });
+        }
+    });
+</script>
+    
+</body>
+
+</html>

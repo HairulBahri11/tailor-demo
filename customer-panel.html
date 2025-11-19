@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Panel - Tailor CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Variabel Warna Kustom (Sama dengan Admin Panel) */
+        :root {
+            --bg-color: #f0f4f8; /* Off-white yang lembut */
+            --primary-dark: #1e293b; /* Slate-800 for text */
+            --accent-gold: #d4ac6a; /* Aksen Gold yang lebih lembut */
+            --secondary-text: #64748b; /* Slate-500 */
+        }
+
+        /* Konfigurasi Tailwind Kustom */
+        .bg-base { background-color: var(--bg-color); }
+        .text-primary-dark { color: var(--primary-dark); }
+        .text-accent-gold { color: var(--accent-gold); }
+        .bg-accent-gold { background-color: var(--accent-gold); }
+        .hover\:bg-accent-gold-dark:hover { background-color: #bfa170; }
+        .text-secondary-text { color: var(--secondary-text); }
+        
+        /* ================================================= */
+        /* NEUMORPHISM LIGHT CARD STYLE */
+        /* ================================================= */
+        .neumorphism-card {
+            background-color: white; 
+            padding: 1.5rem;
+            border-radius: 1.5rem; 
+            box-shadow: 
+                6px 6px 12px rgba(174, 174, 192, 0.4), 
+                -6px -6px 12px rgba(255, 255, 255, 0.9); 
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        /* ================================================= */
+        /* SIDEBAR STYLES */
+        /* ================================================= */
+        #sidebar-wrapper { 
+            width: 18rem; 
+            background-color: #ffffff; 
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08); 
+            transition: transform 0.3s ease-in-out; 
+            z-index: 50; 
+        }
+        
+        .nav-link {
+            padding: 12px 16px; 
+            border-radius: 0.75rem; 
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex; 
+            align-items: center;
+        }
+        .nav-link:hover {
+            background-color: var(--bg-color); 
+            color: var(--primary-dark);
+        }
+        .nav-link.active {
+            background-color: var(--accent-gold);
+            color: white !important;
+            font-weight: 600; 
+            box-shadow: 0 4px 8px rgba(212, 172, 106, 0.5); 
+        }
+        .nav-link.active .fa-fw {
+            color: white; 
+        }
+        
+        /* Stepper/Timeline */
+        .stepper-circle {
+            background-color: #cbd5e1; 
+        }
+        .stepper-item.completed .stepper-circle {
+            background-color: var(--accent-gold); 
+        }
+        .stepper-item.active .stepper-circle {
+            background-color: var(--primary-dark); 
+            box-shadow: 0 0 0 4px rgba(30, 41, 59, 0.3); 
+            transform: scale(1.1); 
+        }
+        
+    </style>
+</head>
+<body class="bg-base">
+
+<div class="flex h-screen bg-base" id="wrapper">
+    
+    <div id="overlay" class="fixed inset-0 bg-black opacity-30 z-40 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <div id="sidebar-wrapper" class="bg-white flex flex-col fixed h-full md:relative md:translate-x-0 -translate-x-full">
+        <div class="p-6 text-xl font-black text-accent-gold border-b border-gray-100 tracking-wider">
+            <i class="fas fa-handshake mr-2"></i> Kustomer Panel
+        </div>
+        
+        <nav class="flex-1 p-4 overflow-y-scroll space-y-2">
+            
+            <a href="#" data-page="dashboard" class="nav-link block text-secondary-text transition duration-200">
+                <i class="fas fa-home fa-fw mr-3 w-5"></i> Dashboard Ringkas
+            </a>
+            <a href="#" data-page="order-list" class="nav-link block text-secondary-text transition duration-200">
+                <i class="fas fa-box-open fa-fw mr-3 w-5"></i> Pesanan Saya
+            </a>
+            <a href="#" data-page="profile" class="nav-link block text-secondary-text transition duration-200">
+                <i class="fas fa-user-circle fa-fw mr-3 w-5"></i> Profil & Data
+            </a>
+            
+            <hr class="border-gray-100 my-4">
+
+            <a href="#" data-page="contact-us" class="nav-link block text-secondary-text transition duration-200">
+                <i class="fas fa-headset fa-fw mr-3 w-5"></i> Hubungi Kami
+            </a>
+        </nav>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="#" class="nav-link block text-red-500 hover:text-red-700 transition duration-200">
+                <i class="fas fa-sign-out-alt fa-fw mr-3 w-5"></i> Logout (Bapak Hadi)
+            </a>
+        </div>
+    </div>
+
+    <div id="page-content-wrapper" class="flex-1 flex flex-col overflow-x-hidden">
+        
+        <header id="main-header" class="flex items-center justify-between bg-white h-16 px-6 sticky top-0 z-20 border-b border-gray-100 shadow-sm">
+            </header>
+
+        <main id="main-content" class="p-4 md:p-8 flex-1 overflow-y-auto">
+            </main>
+    </div>
+</div>
+
+<script>
+    // ==========================================================
+    // JS UTILITIES & DATA DUMMY STRUCTURE (Customer View)
+    // ==========================================================
+    
+    const toggleSidebar = () => {
+        const sidebar = document.getElementById('sidebar-wrapper');
+        const overlay = document.getElementById('overlay');
+        
+        if (sidebar.classList.contains('-translate-x-full')) {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        } else {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+    };
+
+    const toggleButton = `<button id="sidebarToggle" onclick="toggleSidebar()" class="text-primary-dark md:hidden hover:text-accent-gold mr-4"><i class="fas fa-bars text-xl transition"></i></button>`;
+    
+    const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+
+    // Data Dummy Kustomer (Bapak Hadi)
+    const customer = { 
+        name: 'Bapak Hadi', 
+        phone: '0812-3456-7890', 
+        email: 'hadi@gmail.com',
+        address: 'Jl. Merdeka No. 10, Jakarta Pusat',
+        total_orders: 5
+    };
+
+    // Data Dummy Pesanan Kustomer
+    const customerOrderList = [
+        { id: '#1237', product: 'Jas Formal', deadline: '2025-12-25', status: 'Fitting', progress: 75, status_class: 'bg-indigo-100 text-indigo-800', total: 5500000, dp: 2000000, items: [{ name: 'Jas Formal (Black)', qty: 1 }] },
+        { id: '#1236', product: 'Kebaya Formal', deadline: '2025-11-23', status: 'Sewing', progress: 50, status_class: 'bg-blue-100 text-blue-800', total: 3200000, dp: 1000000, items: [{ name: 'Kebaya Brokat', qty: 1 }] },
+        { id: '#1235', product: 'Seragam PDH', deadline: '2025-12-01', status: 'Cutting', progress: 30, status_class: 'bg-yellow-100 text-yellow-800', total: 2100000, dp: 700000, items: [{ name: 'Seragam PDH Navy', qty: 3 }, { name: 'Kemeja Formal', qty: 1 }] },
+        { id: '#1234', product: 'Kemeja Casual', deadline: '2025-11-05', status: 'Ready', progress: 100, status_class: 'bg-green-100 text-green-800', total: 800000, dp: 800000, items: [{ name: 'Kemeja Lengan Pendek', qty: 2 }] }
+    ];
+
+    // Gunakan salah satu pesanan untuk detail view
+    const activeOrderForDetail = customerOrderList[0];
+
+
+    // ==========================================================
+    // TEMPLATE HEADER (Customer View)
+    // ==========================================================
+    
+    const generalHeader = (title) => {
+        return `${toggleButton}<h1 class="text-xl font-bold text-primary-dark">${title}</h1><div class="flex items-center ml-auto"><span class="text-sm font-medium text-secondary-text mr-3 hidden sm:block">${customer.name}</span><div class="relative"><img class="h-10 w-10 rounded-full object-cover cursor-pointer ring-2 ring-accent-gold" src="https://ui-avatars.com/api/?name=${customer.name.split(' ').join('+')}&background=d4ac6a&color=ffffff" alt="User"></div></div>`;
+    };
+
+    const dashboardHeader = generalHeader('Dashboard Kustomer');
+    const orderListHeader = generalHeader('Pesanan Saya');
+    const orderDetailHeader = generalHeader(`Detail Pesanan ${activeOrderForDetail.id}`);
+    const profileHeader = generalHeader('Profil Akun');
+
+    // ==========================================================
+    // JS UTILITY: PRODUCTION STEPPER
+    // ==========================================================
+    const productionSteps = [
+        { name: 'Start', icon: 'play', progress: 0 },
+        { name: 'Cutting', icon: 'cut', progress: 25 },
+        { name: 'Sewing', icon: 'mitten', progress: 50 },
+        { name: 'Fitting', icon: 'ruler-combined', progress: 75 },
+        { name: 'Finishing', icon: 'check-double', progress: 90 },
+        { name: 'Ready', icon: 'box-check', progress: 100 }
+    ];
+
+    const generateStepper = (currentStatus) => {
+        let currentProgress = productionSteps.find(step => currentStatus.includes(step.name))?.progress || 0;
+        
+        return `
+            <div class="flex justify-between items-start text-center mb-6 pt-4 relative">
+                ${productionSteps.map((step, index) => {
+                    const isCompleted = step.progress < currentProgress; 
+                    const isActive = step.name === currentStatus;
+                    const circleClass = isCompleted ? 'completed' : (isActive ? 'active' : '');
+                    
+                    return `
+                        <div class="stepper-item ${circleClass}">
+                            <div class="stepper-circle ${circleClass} w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300">
+                                <i class="fas fa-fw fa-${step.icon} text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs mt-2 font-medium text-secondary-text whitespace-nowrap">${step.name}</p>
+                        </div>
+                    `;
+                }).join('')}
+                <div class="absolute left-0 right-0 top-3 h-0.5 bg-gray-300 z-0 mx-8">
+                    <div style="width: ${currentProgress}%;" class="h-full bg-accent-gold transition-all duration-500"></div>
+                </div>
+            </div>
+        `;
+    };
+
+
+    // ==========================================================
+    // TEMPLATE KONTEN CUSTOMER
+    // ==========================================================
+    
+    const getDashboardContent = () => {
+        const activeOrders = customerOrderList.filter(o => o.progress < 100).length;
+        const finishedOrders = customerOrderList.filter(o => o.progress === 100).length;
+        const totalPaid = customerOrderList.reduce((sum, order) => sum + (order.progress === 100 ? order.total : order.dp), 0);
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight">Halo, ${customer.name}! 👋</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="neumorphism-card p-6">
+                    <div class="text-sm font-bold text-accent-gold mb-2 flex items-center"><i class="fas fa-box-open mr-2"></i> Pesanan Aktif</div>
+                    <div class="text-3xl font-bold text-primary-dark">${activeOrders} Pesanan</div>
+                    <p class="text-xs text-secondary-text mt-1">Sedang dalam proses pengerjaan</p>
+                </div>
+                <div class="neumorphism-card p-6">
+                    <div class="text-sm font-bold text-green-600 mb-2 flex items-center"><i class="fas fa-check-circle mr-2"></i> Pesanan Selesai</div>
+                    <div class="text-3xl font-bold text-primary-dark">${finishedOrders} Pesanan</div>
+                    <p class="text-xs text-secondary-text mt-1">Total riwayat pesanan selesai</p>
+                </div>
+                <div class="neumorphism-card p-6">
+                    <div class="text-sm font-bold text-blue-600 mb-2 flex items-center"><i class="fas fa-history mr-2"></i> Total Pembayaran</div>
+                    <div class="text-3xl font-bold text-primary-dark">${formatRupiah(totalPaid)}</div>
+                    <p class="text-xs text-secondary-text mt-1">Total yang sudah dibayarkan</p>
+                </div>
+            </div>
+
+            <div class="neumorphism-card p-0">
+                <h3 class="text-xl font-bold text-primary-dark border-b border-gray-100 pb-3 px-6 pt-6">
+                    <i class="fas fa-cogs text-accent-gold mr-2"></i> Pesanan Aktif Anda
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-base">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Item Utama</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Deadline</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Status Progres</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Sisa Bayar</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${customerOrderList.filter(o => o.progress < 100).map(order => `
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-accent-gold">${order.id}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-primary-dark">${order.product}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm ${order.deadline === '2025-11-23' ? 'text-red-600 font-semibold' : 'text-primary-dark'}">${order.deadline}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${order.status_class}">${order.status} (${order.progress}%)</span>
+                                    </td>
+                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-right ${order.total - order.dp > 0 ? 'text-red-600 font-bold' : 'text-green-600'}">
+                                        ${formatRupiah(Math.max(0, order.total - order.dp))}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <a href="#" data-page="order-detail" data-order-id="${order.id}" class="text-accent-gold hover:text-primary-dark nav-link-custom font-semibold">Detail Progres</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+
+    const getOrderListContent = () => { 
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-box-open text-accent-gold mr-3"></i> Riwayat & Progres Pesanan Saya
+            </h2>
+
+            <div class="neumorphism-card p-0">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100">
+                        <thead class="bg-base">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Item Utama</th>
+                                <th class="px-6 py-3 text-right text-xs font-bold text-secondary-text uppercase tracking-wider">Total Biaya</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Deadline</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-secondary-text uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${customerOrderList.map(order => `
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-accent-gold">${order.id}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-primary-dark">${order.product}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold">${formatRupiah(order.total)}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm ${order.deadline === '2025-11-23' ? 'text-red-600 font-semibold' : 'text-primary-dark'}">${order.deadline}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${order.status_class}">${order.status} (${order.progress}%)</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <a href="#" data-page="order-detail" data-order-id="${order.id}" class="text-accent-gold hover:text-primary-dark nav-link-custom font-semibold">Lihat Detail</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+
+    const getOrderDetailContent = (data) => {
+        const remaining = data.total - data.dp;
+        const isLunas = remaining <= 0;
+        
+        const paymentPillClass = isLunas ? 'bg-green-600' : 'bg-red-500';
+        const remainingTextClass = isLunas ? 'text-primary-dark' : 'text-red-500'; 
+
+        const productionStepper = generateStepper(data.status);
+
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-file-invoice text-accent-gold mr-3"></i> Pesanan ${data.id} - ${data.product}
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <div class="neumorphism-card">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 flex items-center border-b border-gray-100 pb-3">
+                            <i class="fas fa-cogs mr-2 text-primary-dark opacity-70"></i> Progres Pengerjaan Saat Ini
+                        </h3>
+                        ${productionStepper}
+                        <p class="mt-4 text-sm font-semibold text-secondary-text">Status terakhir diupdate: <span class="text-primary-dark">${data.status}</span>. Perkiraan selesai: <span class="text-accent-gold">${data.deadline}</span></p>
+                    </div>
+
+                    <div class="neumorphism-card p-0">
+                        <h3 class="text-xl font-bold text-primary-dark px-6 pt-6 border-b border-gray-100 pb-3"><i class="fas fa-list-alt mr-2 text-primary-dark opacity-70"></i> Daftar Item Pesanan</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-100 text-sm">
+                                <thead class="bg-base">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-secondary-text uppercase rounded-tl-xl w-3/4">Pakaian</th>
+                                        <th class="px-6 py-3 text-right text-xs font-semibold text-secondary-text uppercase rounded-tr-xl w-1/4">Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.items.map(item => `
+                                        <tr class="border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition">
+                                            <td class="px-6 py-4 font-semibold text-primary-dark">${item.name}</td>
+                                            <td class="px-6 py-4 text-right font-medium">${item.qty} pcs</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="neumorphism-card p-6">
+                        <h3 class="text-xl font-extrabold text-primary-dark mb-5 flex items-center"><i class="fas fa-money-bill-wave mr-2 text-accent-gold"></i> Rincian Keuangan</h3>
+                        <div class="space-y-4 text-base">
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <p class="font-semibold text-primary-dark">Total Biaya:</p> 
+                                <span class="font-bold text-primary-dark text-right">${formatRupiah(data.total)}</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <p class="font-semibold text-primary-dark">Uang Muka (DP):</p> 
+                                <span class="text-primary-dark text-right font-bold">${formatRupiah(data.dp)}</span>
+                            </div>
+                            
+                            <div class="border-t border-gray-200 border-dashed pt-4 mt-4">
+                                <p class="text-sm font-medium flex justify-between">
+                                    <span>Status Pembayaran:</span> 
+                                    <span class="px-3 py-1 text-xs font-bold rounded-full text-white ${paymentPillClass} shadow-md">${isLunas ? 'LUNAS' : 'BELUM LUNAS'}</span>
+                                </p>
+                            </div>
+
+                            <div class="pt-4 text-center bg-base p-5 rounded-2xl"> 
+                                <span class="text-sm text-secondary-text block font-medium">Sisa Pembayaran</span>
+                                <span class="font-extrabold text-3xl ${remainingTextClass} block mt-1">${formatRupiah(Math.max(0, remaining))}</span>
+                            </div>
+                        </div>
+                        ${!isLunas ? `<button class="mt-6 w-full text-sm text-white bg-green-500 hover:bg-green-600 font-bold py-2 rounded-xl transition">
+                            <i class="fab fa-whatsapp mr-2"></i> Minta Info Pembayaran
+                        </button>` : `<p class="mt-6 text-center text-sm text-green-600 font-bold">Pesanan ini sudah lunas. Terima kasih!</p>`}
+                    </div>
+                    
+                    <div class="neumorphism-card">
+                        <h3 class="text-xl font-bold text-primary-dark mb-4 border-b border-gray-100 pb-3"><i class="fas fa-headset mr-2 text-primary-dark opacity-70"></i> Hubungi Tailor</h3>
+                        <div class="text-sm space-y-2">
+                            <p class="font-semibold text-primary-dark">Ada pertanyaan tentang pesanan ini?</p>
+                            <a href="https://wa.me/62812xxxxxx" target="_blank" class="block w-full text-center text-sm text-white bg-blue-500 hover:bg-blue-600 font-bold py-2 rounded-xl transition">
+                                <i class="fab fa-whatsapp mr-2"></i> Chat Via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    const getProfileContent = () => {
+        return `
+            <h2 class="text-3xl font-extrabold text-primary-dark mb-6 tracking-tight flex items-center">
+                <i class="fas fa-user-circle text-accent-gold mr-3"></i> Profil Akun Anda
+            </h2>
+
+            <div class="neumorphism-card max-w-2xl mx-auto space-y-6">
+                <div class="text-center">
+                    <img class="h-24 w-24 rounded-full object-cover mx-auto mb-3 ring-4 ring-accent-gold" src="https://ui-avatars.com/api/?name=${customer.name.split(' ').join('+')}&size=100&background=d4ac6a&color=ffffff" alt="User">
+                    <h3 class="text-2xl font-bold text-primary-dark">${customer.name}</h3>
+                    <p class="text-secondary-text">${customer.total_orders} Total Pesanan</p>
+                </div>
+
+                <div class="border-t border-gray-100 pt-6 space-y-4">
+                    <h4 class="font-bold text-primary-dark mb-3">Detail Kontak</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-base p-3 rounded-xl">
+                            <p class="text-xs text-secondary-text font-medium">Email</p>
+                            <p class="font-semibold text-primary-dark">${customer.email}</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl">
+                            <p class="text-xs text-secondary-text font-medium">Telepon</p>
+                            <p class="font-semibold text-primary-dark">${customer.phone}</p>
+                        </div>
+                        <div class="bg-base p-3 rounded-xl sm:col-span-2">
+                            <p class="text-xs text-secondary-text font-medium">Alamat Utama</p>
+                            <p class="font-semibold text-primary-dark">${customer.address}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-6">
+                    <button class="w-full text-sm text-white bg-blue-500 hover:bg-blue-600 font-bold py-3 rounded-xl transition">
+                        <i class="fas fa-edit mr-2"></i> Edit Profil
+                    </button>
+                </div>
+            </div>
+        `;
+    };
+    
+    // ==========================================================
+    // JS Logic for Navigation & Page Loading
+    // ==========================================================
+    
+    function loadPage(page, orderId = null) {
+        const mainContent = document.getElementById('main-content');
+        const mainHeader = document.getElementById('main-header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Reset class 'active' di Sidebar
+        navLinks.forEach(link => {
+            link.classList.remove('active', 'text-white', 'font-bold');
+            link.classList.add('text-secondary-text');
+        });
+
+        let content, header, title, activeLinkName;
+
+        if (page === 'dashboard') {
+            content = getDashboardContent(); header = dashboardHeader; title = 'Dashboard Kustomer'; activeLinkName = 'dashboard';
+        } else if (page === 'order-list') {
+            content = getOrderListContent(); header = orderListHeader; title = 'Pesanan Saya'; activeLinkName = 'order-list';
+        } else if (page === 'order-detail') {
+            const activeOrder = customerOrderList.find(o => o.id === orderId) || activeOrderForDetail; 
+            content = getOrderDetailContent(activeOrder); header = orderDetailHeader; title = `Detail Pesanan ${activeOrder.id}`; activeLinkName = 'order-list';
+        } else if (page === 'profile') {
+            content = getProfileContent(); header = profileHeader; title = 'Profil Akun Kustomer'; activeLinkName = 'profile';
+        } else {
+             // Default case or Contact Us
+            content = `<div class="neumorphism-card p-8 text-center"><i class="fas fa-headset text-accent-gold text-3xl mb-3"></i><p>Halaman ${page.charAt(0).toUpperCase() + page.slice(1)}.</p><p class="text-sm mt-2">Silakan hubungi admin di WA.</p></div>`;
+            header = generalHeader(page.charAt(0).toUpperCase() + page.slice(1));
+            title = `${page.charAt(0).toUpperCase() + page.slice(1)} Tailor CRM`;
+            activeLinkName = page;
+        }
+
+        mainContent.innerHTML = content;
+        mainHeader.innerHTML = header;
+        document.title = title;
+        
+        // Set Nav Link Aktif Baru
+        const activeLink = document.querySelector(`.nav-link[data-page="${activeLinkName}"]`);
+        if (activeLink) {
+             activeLink.classList.add('active', 'text-white', 'font-bold');
+             activeLink.classList.remove('text-secondary-text'); 
+        }
+        
+        setupEventListeners();
+        // Hanya toggle sidebar di mobile
+        if (window.innerWidth < 768) {
+            document.getElementById('sidebar-wrapper').classList.add('-translate-x-full');
+            document.getElementById('overlay').classList.add('hidden');
+        }
+    }
+
+    function setupEventListeners() {
+        // Navigasi Links
+        document.querySelectorAll('.nav-link[data-page], .nav-link-custom[data-page]').forEach(link => {
+            link.onclick = (e) => {
+                e.preventDefault();
+                const page = e.currentTarget.getAttribute('data-page');
+                const orderId = e.currentTarget.getAttribute('data-order-id');
+                loadPage(page, orderId);
+            };
+        });
+        
+        document.getElementById('main-content').querySelectorAll('[data-page]').forEach(btn => {
+            btn.onclick = (e) => {
+                e.preventDefault();
+                loadPage(e.currentTarget.getAttribute('data-page'));
+            };
+        });
+    }
+
+    // Load halaman default (Pesanan Saya) saat pertama kali dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+        loadPage('order-list'); 
+    });
+
+</script>
+
+</body>
+</html>
